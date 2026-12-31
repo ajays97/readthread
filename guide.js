@@ -41,7 +41,7 @@
       const a=create('a','phase-link');a.href='#phase-'+p.id;const label=create('span','phase-link-title');label.append(create('span','mono index',String(index+1).padStart(2,'0')),create('span','',p.title));a.append(label,create('span','mono nav-count',count(p.items)+'/'+p.items.length));a.addEventListener('click',e=>{e.preventDefault();jumpTo(p.id);});$('phase-nav').append(a);
     });
   }
-  function matches(item){return (!unread||!read.has(item.id))&&(!query||[item.title,item.year,'#'+item.displayNumber,item.note].join(' ').toLowerCase().includes(query));}
+  function matches(item){const haystack=[item.title,item.year,'#'+item.displayNumber,item.note].join(' ').toLowerCase();return (!unread||!read.has(item.id))&&(!query||query.split(/\s+/).every(token=>haystack.includes(token)));}
   function makeRow(item,seq,group){
     const li=create('li','issue-row'+(read.has(item.id)?' is-read':''));li.dataset.issue=item.id;li.id='issue-'+item.id;
     const label=create('label','issue-label');const check=create('input','issue-check');check.type='checkbox';check.checked=read.has(item.id);check.setAttribute('aria-label','Mark '+item.title+' ('+item.year+') #'+item.displayNumber+' as read');
