@@ -1,10 +1,10 @@
 (function(){
-  const d=window.ReadThread, covers=window.ReadThreadCovers||{}, progressKey='rt-tro-progress-v2', routeKey='rt-tro-route', viewKey='rt-tro-view';
+  const d=window.ReadThread, covers=window.ReadThreadCovers||{}, retail=window.ReadThreadRetail, progressKey='rt-tro-progress-v2', routeKey='rt-tro-route', viewKey='rt-tro-view';
   const $=id=>document.getElementById(id);
   const create=(tag,cls,text)=>{ const node=document.createElement(tag); if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node; };
   const read=new Set();
   const known=new Set(d.allItems.map(i=>i.id));
-  let route='maximum', storage=true, openIds=new Set(), query='', unread=false, filterActive=false, view='timeline';
+  let route='maximum', storage=true, openIds=new Set(), query='', unread=false, filterActive=false, view='timeline', region='in';
   // Old site stored one boolean per grouped row. Migrate by the original row order.
   const oldGroups=[
     ['f4','570-588'],['ff','1-11'],
@@ -22,6 +22,7 @@
     }
     const r=localStorage.getItem(routeKey); if(Object.hasOwn(d.routes,r))route=r;
     if(localStorage.getItem(viewKey)==='covers')view='covers';
+    const savedRegion=localStorage.getItem('rt-amazon-market');if(retail&&Object.hasOwn(retail.markets,savedRegion))region=savedRegion;
   } catch {storage=false;}
   function save(){try{localStorage.setItem(progressKey,JSON.stringify([...read]));localStorage.setItem(routeKey,route);localStorage.setItem(viewKey,view);}catch{storage=false;} $('storage-note').textContent=storage?'Saved on this device.':'Progress cannot be saved in this browser.';}
   const count=(items)=>items.reduce((n,i)=>n+Number(read.has(i.id)),0);
@@ -45,6 +46,29 @@
     });
   }
   function matches(item){const haystack=[item.title,item.year,'#'+item.displayNumber,item.note,covers[item.id]?.published||''].join(' ').toLowerCase();return (!unread||!read.has(item.id))&&(!query||query.split(/\s+/).every(token=>haystack.includes(token)));}
+  function applyRetailLink(a,spec){
+    a.href=retail.link(spec,region);a.title=spec.label+' · Amazon '+retail.market(region).name+(spec.asin?' · availability varies':' · opens search results');
+    a.setAttribute('aria-label',spec.label+' for '+spec.query+' on Amazon '+retail.market(region).name);
+  }
+  function makeRetailGroup(specs,cls='retail-links'){
+    const group=create('div',cls);
+    for(const spec of specs){
+      const a=create('a','retail-link',spec.label+' ↗');a.target='_blank';a.rel='noopener';a.dataset.retail=JSON.stringify(spec);
+      applyRetailLink(a,spec);group.append(a);
+    }
+    return group;
+  }
+  function refreshRetail(){
+    document.querySelectorAll('[data-retail]').forEach(a=>applyRetailLink(a,JSON.parse(a.dataset.retail)));
+  }
+  function initRetail(){
+    if(!retail)return;
+    const select=$('amazon-market');
+    for(const [id,m] of Object.entries(retail.markets))select.add(new Option('Amazon '+m.name,id));
+    select.value=region;
+    select.addEventListener('change',()=>{region=select.value;try{localStorage.setItem('rt-amazon-market',region);}catch{}refreshRetail();});
+    document.querySelectorAll('[data-retail-collection]').forEach(el=>el.append(makeRetailGroup(retail.collectionSpecs(el.dataset.retailCollection),'collection-retail')));
+  }
   function makeRow(item,seq,group){
     const li=create('li','issue-row'+(read.has(item.id)?' is-read':''));li.dataset.issue=item.id;li.id='issue-'+item.id;
     const meta=covers[item.id]||{};
@@ -64,6 +88,7 @@
     if(meta.published)details.append(create('span','issue-date',meta.published));body.append(details);
     if(meta.coverNote)body.append(create('span','cover-note',meta.coverNote));
     if(item.note)body.append(create('p','issue-note',item.note));
+    if(retail)body.append(makeRetailGroup(retail.issueSpecs(item)));
     const actions=create('div','issue-actions');
     label.append(check,create('span','read-label','Read'));actions.append(label);
     if(meta.read){const link=create('a','issue-read-link','Marvel Unlimited ↗');link.href=meta.read;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label','Read '+displayTitle+' on Marvel Unlimited');actions.append(link);}
@@ -79,7 +104,7 @@
     const summary=create('summary','phase-summary');const ordinal=create('span','phase-num mono',extra?'↗':String(index+1).padStart(2,'0'));
     const titleBlock=create('span','phase-title-block');const title=create('span','phase-title',p.title);const tag=create('span','phase-tag',p.level==='maximum'?'Backstory':p.level==='saga'?'Build-up':p.level==='event'?'Main event':'Optional');titleBlock.append(title,tag);
     const countEl=create('span','mono phase-count',count(p.items)+' / '+p.items.length);countEl.dataset.count=p.id;summary.append(ordinal,titleBlock,countEl,create('span','chevron','⌄'));el.append(summary);
-    const content=create('div','phase-body');content.append(create('p','phase-intro',p.intro));if(p.edition)content.append(create('p','edition-note',p.edition));const list=create('ol','issue-list');shown.forEach(item=>list.append(makeRow(item,offset+p.items.indexOf(item)+1,extra)));content.append(list);el.append(content);
+    const content=create('div','phase-body');content.append(create('p','phase-intro',p.intro));if(p.edition)content.append(create('p','edition-note',p.edition));if(retail){const collectionId=p.id==='secret-wars'?'secretWars':p.id;const c=retail.collections[collectionId];if(c){const row=create('div','phase-retail');row.append(create('span','muted','Collected edition:'),makeRetailGroup(retail.collectionSpecs(collectionId)));content.append(row);}}const list=create('ol','issue-list');shown.forEach(item=>list.append(makeRow(item,offset+p.items.indexOf(item)+1,extra)));content.append(list);el.append(content);
     el.addEventListener('toggle',()=>{if(el.open)openIds.add(p.id);else openIds.delete(p.id);updateExpandButton();});
     return el;
   }
@@ -126,5 +151,5 @@
     openIds.add(phase.id);
     requestAnimationFrame(()=>jumpTo(phase.id,issueId));
   }
-  openFirst();render();renderCast();handleHash();window.addEventListener('hashchange',handleHash);
+  initRetail();openFirst();render();renderCast();handleHash();window.addEventListener('hashchange',handleHash);
 })();

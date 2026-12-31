@@ -5,8 +5,8 @@
   <meta name="description" content="Time Runs Out reading order: the 20 core event issues, Hickman's complete Avengers saga, character origins, and backstory for maximum payoff.">
   <meta name="theme-color" content="#08090b">
   <title>Time Runs Out reading order — ReadThread</title>
-  <link rel="stylesheet" href="https://design.terminel.org/nebula/nebula.css"><link rel="stylesheet" href="styles.css?v=3">
-  <script src="theme.js" defer></script><script src="guide-data.js" defer></script><script src="cover-data.js?v=3.1" defer></script><script src="guide.js?v=3.1" defer></script>
+  <link rel="stylesheet" href="https://design.terminel.org/nebula/nebula.css"><link rel="stylesheet" href="styles.css?v=4">
+  <script src="theme.js" defer></script><script src="guide-data.js" defer></script><script src="cover-data.js?v=3.1" defer></script><script src="retail-data.js?v=4" defer></script><script src="guide.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,6 +31,7 @@
     <section id="paths" class="section-block" aria-labelledby="paths-title">
       <div class="section-head"><div><h2 id="paths-title">Choose your reading path</h2><p>Switch paths anytime. Your read issues stay checked.</p></div></div>
       <div id="route-options" class="route-grid" role="group" aria-label="Reading path"></div>
+      <div class="retail-settings panel"><label for="amazon-market">Amazon marketplace</label><select id="amazon-market" aria-label="Amazon marketplace"></select><p>Issue links search the selected store for print or Kindle editions. Availability varies.</p></div>
     </section>
     <div class="guide-layout" id="reading-order">
       <aside class="guide-sidebar" aria-label="Guide navigation">
@@ -64,13 +65,20 @@
         <section id="collections" class="section-block" aria-labelledby="collections-title">
           <div class="section-head"><div><h2 id="collections-title">Collected editions</h2><p>Buy or read the editions that match your selected path. Check contents before purchasing to avoid duplicates.</p></div></div>
           <div class="panel collection-list">
-            <article class="collection"><div><span class="eyebrow">Full saga</span><h3>Avengers by Jonathan Hickman Omnibus, Vols. 1–2</h3><p>Avengers (2012) #1–44, New Avengers (2013) #1–33 and Infinity #1–6, plus bonus material.</p></div><a class="btn small" href="https://www.amazon.in/s?k=Avengers+Jonathan+Hickman+Omnibus" target="_blank" rel="noopener">Find editions ↗</a></article>
-            <article class="collection"><div><span class="eyebrow">Maximum payoff</span><h3>Fantastic Four by Jonathan Hickman Omnibus, Vols. 1–2</h3><p>Dark Reign: Fantastic Four, Fantastic Four #570–588 and #600–611 (plus #605.1), FF #1–23 and bonus material.</p></div><a class="btn small" href="https://www.amazon.in/s?k=Fantastic+Four+Jonathan+Hickman+Omnibus" target="_blank" rel="noopener">Find editions ↗</a></article>
-            <article class="collection"><div><span class="eyebrow">Event only</span><h3>Avengers: Time Runs Out, Vols. 1–4</h3><p>All 20 event issues across the four original trade paperbacks; volume contents appear above each event phase. The 2026 Marvel Premier Collection is a streamlined edition collecting material from these issues, not an assurance of every original page.</p></div><a class="btn small" href="https://www.amazon.in/s?k=Avengers+Time+Runs+Out+Jonathan+Hickman" target="_blank" rel="noopener">Find editions ↗</a></article>
-            <article class="collection"><div><span class="eyebrow">Maximum payoff</span><h3>Ultimate Comics: Doomsday &amp; Ultimate Comics: Ultimates</h3><p>Doomsday collects the Enemy, Mystery and Doom miniseries. Also read Ultimate Fantastic Four #1–6 and Ultimates #1–12.</p></div><a class="btn small" href="https://www.amazon.in/s?k=Ultimate+Comics+Doomsday+Ultimates+Hickman" target="_blank" rel="noopener">Find editions ↗</a></article>
-            <article class="collection"><div><span class="eyebrow">Continuation</span><h3>Secret Wars (2015)</h3><p>Hickman and Esad Ribić’s nine-issue event. The Secret Wars by Jonathan Hickman Omnibus also includes Time Runs Out, so avoid buying both if you want that edition.</p></div><a class="btn small" href="https://www.amazon.in/s?k=Secret+Wars+2015+Jonathan+Hickman" target="_blank" rel="noopener">Find editions ↗</a></article>
-            <article class="collection"><div><span class="eyebrow">Read digitally</span><h3>Marvel Unlimited</h3><p>Use the issue title and series start-year to locate the correct volume in Marvel’s subscription catalogue. Availability may vary by region.</p></div><a class="btn small" href="https://www.marvel.com/unlimited" target="_blank" rel="noopener">Marvel Unlimited ↗</a></article>
+            <article class="collection"><div><span class="eyebrow">Event only</span><h3>Avengers: Time Runs Out Vol. 1</h3><p>Avengers #35–37; New Avengers #24–25.</p></div><div data-retail-collection="tro1"></div></article>
+            <article class="collection"><div><span class="eyebrow">Event only</span><h3>Avengers: Time Runs Out Vol. 2</h3><p>Avengers #38–39; New Avengers #26–28.</p></div><div data-retail-collection="tro2"></div></article>
+            <article class="collection"><div><span class="eyebrow">Event only</span><h3>Avengers: Time Runs Out Vol. 3</h3><p>Avengers #40–42; New Avengers #29–30.</p></div><div data-retail-collection="tro3"></div></article>
+            <article class="collection"><div><span class="eyebrow">Event only</span><h3>Avengers: Time Runs Out Vol. 4</h3><p>Avengers #43–44; New Avengers #31–33.</p></div><div data-retail-collection="tro4"></div></article>
+            <article class="collection"><div><span class="eyebrow">Full saga</span><h3>Avengers by Jonathan Hickman Omnibus Vol. 1</h3><p>Avengers #1–23, New Avengers #1–12 and Infinity #1–6, plus bonus material.</p></div><div data-retail-collection="avom1"></div></article>
+            <article class="collection"><div><span class="eyebrow">Full saga</span><h3>Avengers by Jonathan Hickman Omnibus Vol. 2</h3><p>Avengers #24–44 and New Avengers #13–33; includes the entire Time Runs Out event.</p></div><div data-retail-collection="avom2"></div></article>
+            <article class="collection"><div><span class="eyebrow">Maximum payoff</span><h3>Fantastic Four by Jonathan Hickman Omnibus Vol. 1</h3><p>Dark Reign: Fantastic Four #1–5, Fantastic Four #570–588, FF #1–5 and bonus material.</p></div><div data-retail-collection="ffom1"></div></article>
+            <article class="collection"><div><span class="eyebrow">Maximum payoff</span><h3>Fantastic Four by Jonathan Hickman Omnibus Vol. 2</h3><p>Fantastic Four #600–611, #605.1 and FF #6–23.</p></div><div data-retail-collection="ffom2"></div></article>
+            <article class="collection"><div><span class="eyebrow">Maximum payoff</span><h3>Ultimate Comics: Doomsday</h3><p>Collects the Ultimate Enemy, Ultimate Mystery and Ultimate Doom miniseries.</p></div><div data-retail-collection="doomsday"></div></article>
+            <article class="collection"><div><span class="eyebrow">Maximum payoff</span><h3>Ultimate Comics: Ultimates Vols. 1–2</h3><p>Hickman's Ultimate universe run; check that the editions cover issues #1–12.</p></div><div data-retail-collection="ultimates"></div></article>
+            <article class="collection"><div><span class="eyebrow">Continuation</span><h3>Secret Wars (2015)</h3><p>Hickman and Esad Ribić’s nine-issue event. The Secret Wars by Jonathan Hickman Omnibus also includes Time Runs Out, so check for overlap.</p></div><div data-retail-collection="secretWars"></div></article>
+            <article class="collection"><div><span class="eyebrow">Read digitally</span><h3>Marvel Unlimited</h3><p>Read individual issues through Marvel’s subscription catalog, using the links in the timeline.</p></div><a class="btn small" href="https://www.marvel.com/unlimited" target="_blank" rel="noopener">Marvel Unlimited ↗</a></article>
           </div>
+          <p class="retail-footnote">Direct edition links use known ISBNs or Kindle ASINs. Search links do not guarantee a matching listing. Omnibus editions may not have a Kindle equivalent; digital-volume searches may return smaller collections. Compare contents before buying.</p>
         </section>
         <section id="extra-reading" class="section-block" aria-labelledby="extras-title"><div class="section-head"><div><h2 id="extras-title">After Time Runs Out</h2><p>Optional side stories and the direct continuation. These do not count toward the selected path’s completion.</p></div></div><div id="extras" class="reading-list"></div></section>
         <section id="sources" class="section-block" aria-labelledby="sources-title">
@@ -87,6 +95,7 @@
             <li><a href="https://comicbook.com/marvel/news/black-panther-shuri-explained/" target="_blank" rel="noopener">ComicBook — Shuri’s origins</a><span>Wakandan character background.</span></li>
             <li><a href="https://readingorders.com/reading-orders/time-runs-out" target="_blank" rel="noopener">Reading Orders — Time Runs Out</a><span>Cross-check of the 20 core issues and cover-first presentation.</span></li>
             <li><a href="https://marvel.geoffrich.net/" target="_blank" rel="noopener">MU by Year — Marvel catalog cache</a><span>Issue cover URLs, publication dates and Marvel links. Artwork is served from Marvel's image CDN; catalog covers may differ from first printings. Triumph and Torment shows the <a href="https://prhcomics.com/book/?isbn=75960621645100121" target="_blank" rel="noopener">official 2026 reprint cover</a>.</span></li>
+            <li><a href="https://www.goodreads.com/work/editions/42587545-avengers-volume-1-avengers-world" target="_blank" rel="noopener">Goodreads — Time Runs Out Vol. 1 editions</a><span>English print and Kindle edition identifiers. Other edition records: <a href="https://books.google.com/books?id=HWAorgEACAAJ" target="_blank" rel="noopener">Vol. 2 print</a>, <a href="https://clc.overdrive.com/media/4455449" target="_blank" rel="noopener">Vol. 2 ebook</a>, <a href="https://www.goodreads.com/work/editions/43146302-avengers-time-runs-out-volume-3" target="_blank" rel="noopener">Vol. 3</a>, <a href="https://www.goodreads.com/work/editions/70209353-avengers-time-runs-out-vol-4" target="_blank" rel="noopener">Vol. 4</a>. Marketplace availability has not been confirmed.</span></li>
             <li><a href="https://www.comics.org/" target="_blank" rel="noopener">Grand Comics Database</a><span>Bibliographic and original issue information.</span></li>
           </ul>
         </section>
