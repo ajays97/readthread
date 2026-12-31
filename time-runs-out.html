@@ -5,14 +5,14 @@
   <meta name="description" content="Time Runs Out reading order: the 20 core event issues, Hickman's complete Avengers saga, character origins, and backstory for maximum payoff.">
   <meta name="theme-color" content="#08090b">
   <title>Time Runs Out reading order — ReadThread</title>
-  <link rel="stylesheet" href="https://design.terminel.org/nebula/nebula.css"><link rel="stylesheet" href="styles.css">
-  <script src="theme.js" defer></script><script src="guide-data.js" defer></script><script src="guide.js?v=2.1" defer></script>
+  <link rel="stylesheet" href="https://design.terminel.org/nebula/nebula.css"><link rel="stylesheet" href="styles.css?v=3">
+  <script src="theme.js" defer></script><script src="guide-data.js" defer></script><script src="cover-data.js?v=3" defer></script><script src="guide.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar"><div class="header-inner">
     <a class="brand" href="index.html" aria-label="ReadThread home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>readthread<span class="accent">.</span></a>
-    <nav aria-label="Main navigation"><a href="index.html#library" aria-current="page">Reading orders</a><a href="index.html#about">About</a></nav>
+    <nav aria-label="Main navigation"><a href="index.html#library">Reading orders</a><a href="#reading-order" aria-current="page">Timeline</a><a href="#characters">Characters</a></nav>
     <label class="theme-control"><span class="sr-only">Theme</span><select id="theme" aria-label="Theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></label>
   </div></header>
   <main id="main" class="container guide-page">
@@ -45,12 +45,16 @@
         <nav class="panel contents" aria-label="Reading guide contents"><h2>In this guide</h2><div id="phase-nav"></div><div class="nav-separator"></div><a href="#characters">Character guide</a><a href="#collections">Collected editions</a><a href="#extra-reading">After Time Runs Out</a><a href="#sources">Sources & notes</a></nav>
       </aside>
       <div class="guide-content">
-        <section aria-labelledby="order-title">
-          <div class="section-head"><div><h2 id="order-title">Reading order</h2><p id="route-summary">Select a path to see its issues.</p></div><span class="mono muted" id="route-total"></span></div>
+        <section class="timeline-section" aria-labelledby="order-title">
+          <div class="section-head"><div><h2 id="order-title">Issue timeline</h2><p id="route-summary">Select a path to see its issues.</p></div><span class="mono muted" id="route-total"></span></div>
           <div class="order-toolbar panel">
             <label class="search-wrap"><span aria-hidden="true">⌕</span><input type="search" id="issue-search" placeholder="Find an issue or series" aria-label="Search issues"></label>
             <label class="check-filter"><input type="checkbox" id="unread-only"> Unread only</label>
-            <button class="btn small" type="button" id="expand-all">Expand all</button>
+            <div class="view-switch" role="group" aria-label="Reading order layout">
+              <button type="button" data-view="timeline" aria-pressed="true">Timeline</button><button type="button" data-view="covers" aria-pressed="false">Covers</button>
+            </div>
+            <button class="btn small" type="button" id="expand-all">Collapse all</button>
+            <select id="phase-select" class="phase-select" aria-label="Jump to a chapter"><option value="">Jump to a chapter</option></select>
           </div>
           <div id="reading-list" class="reading-list"></div>
           <p id="empty" class="panel empty" hidden>No matching issues. Try another search or clear the unread filter.</p>
@@ -81,6 +85,8 @@
             <li><a href="https://share.marvel.com/comics/discover/2506/things-reed-richards-feels-guilty-about" target="_blank" rel="noopener">Marvel — Reed Richards reading list</a><span>Illuminati background.</span></li>
             <li><a href="https://nmaahc.si.edu/explore/stories/who-black-panther" target="_blank" rel="noopener">Smithsonian — Who is the Black Panther?</a><span>Black Panther’s original appearance and character context.</span></li>
             <li><a href="https://comicbook.com/marvel/news/black-panther-shuri-explained/" target="_blank" rel="noopener">ComicBook — Shuri’s origins</a><span>Wakandan character background.</span></li>
+            <li><a href="https://readingorders.com/reading-orders/time-runs-out" target="_blank" rel="noopener">Reading Orders — Time Runs Out</a><span>Cross-check of the 20 core issues and cover-first presentation.</span></li>
+            <li><a href="https://marvel.geoffrich.net/" target="_blank" rel="noopener">MU by Year — Marvel catalog cache</a><span>Issue cover URLs, publication dates and Marvel links. Artwork is served from Marvel's image CDN; catalog covers may differ from first printings. Triumph and Torment shows the <a href="https://prhcomics.com/book/?isbn=75960621645100121" target="_blank" rel="noopener">official 2026 reprint cover</a>.</span></li>
             <li><a href="https://www.comics.org/" target="_blank" rel="noopener">Grand Comics Database</a><span>Bibliographic and original issue information.</span></li>
           </ul>
         </section>

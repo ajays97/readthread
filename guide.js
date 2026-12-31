@@ -1,10 +1,10 @@
 (function(){
-  const d=window.ReadThread, progressKey='rt-tro-progress-v2', routeKey='rt-tro-route';
+  const d=window.ReadThread, covers=window.ReadThreadCovers||{}, progressKey='rt-tro-progress-v2', routeKey='rt-tro-route', viewKey='rt-tro-view';
   const $=id=>document.getElementById(id);
   const create=(tag,cls,text)=>{ const node=document.createElement(tag); if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node; };
   const read=new Set();
   const known=new Set(d.allItems.map(i=>i.id));
-  let route='maximum', storage=true, openIds=new Set(), query='', unread=false, filterActive=false;
+  let route='maximum', storage=true, openIds=new Set(), query='', unread=false, filterActive=false, view='timeline';
   // Old site stored one boolean per grouped row. Migrate by the original row order.
   const oldGroups=[
     ['f4','570-588'],['ff','1-11'],
@@ -21,8 +21,9 @@
       localStorage.setItem(progressKey, JSON.stringify([...read]));
     }
     const r=localStorage.getItem(routeKey); if(Object.hasOwn(d.routes,r))route=r;
+    if(localStorage.getItem(viewKey)==='covers')view='covers';
   } catch {storage=false;}
-  function save(){try{localStorage.setItem(progressKey,JSON.stringify([...read]));localStorage.setItem(routeKey,route);}catch{storage=false;} $('storage-note').textContent=storage?'Saved on this device.':'Progress cannot be saved in this browser.';}
+  function save(){try{localStorage.setItem(progressKey,JSON.stringify([...read]));localStorage.setItem(routeKey,route);localStorage.setItem(viewKey,view);}catch{storage=false;} $('storage-note').textContent=storage?'Saved on this device.':'Progress cannot be saved in this browser.';}
   const count=(items)=>items.reduce((n,i)=>n+Number(read.has(i.id)),0);
   const active=()=>d.routePhases(route);
   const getIssue=(p)=>p.items.find(i=>!read.has(i.id));
@@ -34,19 +35,40 @@
       b.addEventListener('click',()=>{ if(key===route)return; route=key;openIds.clear();openFirst();save();render();document.querySelector('[data-route="'+key+'"]')?.focus(); });$('route-options').append(b);
     }
   }
-  function openFirst(){const p=active().find(p=>getIssue(p))||active()[0];if(p)openIds.add(p.id);}
+  function openFirst(){active().forEach(p=>openIds.add(p.id));}
   function renderNav(){
     $('phase-nav').replaceChildren();
+    const select=$('phase-select');select.replaceChildren(new Option('Jump to a chapter',''));
     active().forEach((p,index)=>{
+      select.add(new Option(String(index+1).padStart(2,'0')+' · '+p.title,p.id));
       const a=create('a','phase-link');a.href='#phase-'+p.id;const label=create('span','phase-link-title');label.append(create('span','mono index',String(index+1).padStart(2,'0')),create('span','',p.title));a.append(label,create('span','mono nav-count',count(p.items)+'/'+p.items.length));a.addEventListener('click',e=>{e.preventDefault();jumpTo(p.id);});$('phase-nav').append(a);
     });
   }
-  function matches(item){const haystack=[item.title,item.year,'#'+item.displayNumber,item.note].join(' ').toLowerCase();return (!unread||!read.has(item.id))&&(!query||query.split(/\s+/).every(token=>haystack.includes(token)));}
+  function matches(item){const haystack=[item.title,item.year,'#'+item.displayNumber,item.note,covers[item.id]?.published||''].join(' ').toLowerCase();return (!unread||!read.has(item.id))&&(!query||query.split(/\s+/).every(token=>haystack.includes(token)));}
   function makeRow(item,seq,group){
     const li=create('li','issue-row'+(read.has(item.id)?' is-read':''));li.dataset.issue=item.id;li.id='issue-'+item.id;
-    const label=create('label','issue-label');const check=create('input','issue-check');check.type='checkbox';check.checked=read.has(item.id);check.setAttribute('aria-label','Mark '+item.title+' ('+item.year+') #'+item.displayNumber+' as read');
-    const idx=create('span','issue-index mono',String(seq).padStart(2,'0'));const body=create('span','issue-body');const title=create('span','issue-title',item.title+(item.key==='triumph'?' (graphic novel)':' #'+item.displayNumber));const year=create('span','issue-year',item.year+' series');body.append(title,year);if(item.note)body.append(create('span','issue-note',item.note));
-    label.append(check,idx,body);li.append(label);
+    const meta=covers[item.id]||{};
+    const displayTitle=item.title+(item.key==='triumph'?' (graphic novel)':' #'+item.displayNumber);
+    const label=create('label','issue-label');const check=create('input','issue-check');check.type='checkbox';check.checked=read.has(item.id);check.setAttribute('aria-label','Mark '+displayTitle+' ('+item.year+' series) as read');
+    const idx=create('span','issue-index mono',String(seq).padStart(2,'0'));
+    const marker=create('div','issue-marker');marker.append(idx);
+    const art=create(meta.url?'a':'div','issue-art');
+    if(meta.url){art.href=meta.url;art.target='_blank';art.rel='noopener';art.setAttribute('aria-label','View '+displayTitle+' issue details');}
+    const fallback=create('span','cover-fallback');fallback.append(create('span','mono','MARVEL'),create('strong','',item.title),create('span','mono',item.key==='triumph'?'1989':'#'+item.displayNumber),create('span','fallback-note','Cover unavailable'));art.append(fallback);
+    if(meta.cover){const img=create('img','issue-cover');img.alt=displayTitle+' cover'+(meta.coverNote?' ('+meta.coverNote+')':'');img.width=216;img.height=324;img.loading='lazy';img.decoding='async';img.addEventListener('load',()=>fallback.hidden=true,{once:true});img.addEventListener('error',()=>{img.remove();fallback.hidden=false;},{once:true});img.src=meta.cover;art.append(img);}
+    const body=create('div','issue-body');
+    const title=create(meta.url?'a':'span','issue-title',displayTitle);
+    if(meta.url){title.href=meta.url;title.target='_blank';title.rel='noopener';}
+    body.append(title);
+    const details=create('div','issue-meta');details.append(create('span','issue-year',item.year+' series'));
+    if(meta.published)details.append(create('span','issue-date',meta.published));body.append(details);
+    if(meta.coverNote)body.append(create('span','cover-note',meta.coverNote));
+    if(item.note)body.append(create('p','issue-note',item.note));
+    const actions=create('div','issue-actions');
+    label.append(check,create('span','read-label','Read'));actions.append(label);
+    if(meta.read){const link=create('a','issue-read-link','Marvel Unlimited ↗');link.href=meta.read;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label','Read '+displayTitle+' on Marvel Unlimited');actions.append(link);}
+    else if(meta.url){const link=create('a','issue-read-link','Edition details ↗');link.href=meta.url;link.target='_blank';link.rel='noopener';actions.append(link);}
+    li.append(marker,art,body,actions);
     check.addEventListener('change',()=>{if(check.checked)read.add(item.id);else read.delete(item.id);li.classList.toggle('is-read',check.checked);save();updateProgress();updatePhaseCounts();renderNav();if(unread&&!group){const phase=li.closest('details');li.hidden=check.checked;if(!phase.querySelector('.issue-row:not([hidden])'))phase.hidden=true;$('empty').hidden=!!$('reading-list').querySelector('details:not([hidden])');}});
     return li;
   }
@@ -85,11 +107,24 @@
     const target=document.getElementById('phase-'+id);if(!target)return;target.open=true;const focus=issue?document.getElementById('issue-'+issue):target;focus?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});if(issue)focus?.querySelector('input')?.focus({preventScroll:true});
   }
   function updateExpandButton(){const all=[...$('reading-list').querySelectorAll('details')];$('expand-all').textContent=all.length&&all.every(el=>el.open)?'Collapse all':'Expand all';}
-  function render(){renderRoutes();renderNav();renderOrder();renderExtras();updateProgress();}
+  function setView(){document.documentElement.dataset.issueView=view;for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===view));}
+  function render(){renderRoutes();renderNav();renderOrder();renderExtras();updateProgress();setView();}
   $('resume').addEventListener('click',e=>{const id=$('resume').dataset.phase;if(id){e.preventDefault();jumpTo(id,$('resume').dataset.issue);}});
   $('reset').addEventListener('click',()=>{if(confirm('Clear every saved reading checkbox for this guide, including optional reads?')){read.clear();save();render();}});
   $('issue-search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();filterActive=!!query||unread;renderOrder();});
   $('unread-only').addEventListener('change',e=>{unread=e.target.checked;filterActive=!!query||unread;renderOrder();});
   $('expand-all').addEventListener('click',()=>{const els=[...$('reading-list').querySelectorAll('details')];const open=!els.every(e=>e.open);els.forEach(e=>{e.open=open;if(open)openIds.add(e.dataset.phase);else openIds.delete(e.dataset.phase);});updateExpandButton();});
-  openFirst();render();renderCast();
+  $('phase-select').addEventListener('change',e=>{const id=e.target.value;if(id){jumpTo(id);e.target.value='';}});
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;setView();save();}));
+  function handleHash(){
+    const hash=location.hash;
+    const issueId=hash.startsWith('#issue-')?hash.slice(7):'';
+    const id=hash.startsWith('#phase-')?hash.slice(7):issueId?d.phases.find(p=>p.items.some(i=>i.id===issueId))?.id:'';
+    const phase=id&&d.phases.find(p=>p.id===id);
+    if(!phase)return;
+    if(!active().some(p=>p.id===phase.id)){route='maximum';openIds.clear();openFirst();save();render();}
+    openIds.add(phase.id);
+    requestAnimationFrame(()=>jumpTo(phase.id,issueId));
+  }
+  openFirst();render();renderCast();handleHash();window.addEventListener('hashchange',handleHash);
 })();

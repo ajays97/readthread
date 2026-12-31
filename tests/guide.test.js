@@ -25,3 +25,18 @@ test('full Fantastic Four and FF run coverage',()=>{
   assert.equal(p.items.filter(i=>i.key==='f4').length,32);
   assert.ok(p.items.some(i=>i.id==='f4-605.1'));
 });
+test('every unique issue and extra has its own cover and catalog link',()=>{
+  const covers=require('../cover-data.js');
+  assert.deepEqual(Object.keys(covers).sort(),d.allItems.map(x=>x.id).sort());
+  assert.equal(new Set(Object.values(covers).map(c=>c.cover)).size,d.allItems.length);
+  assert.equal(new Set(Object.values(covers).map(c=>c.url)).size,d.allItems.length);
+  for(const [id,c] of Object.entries(covers)){
+    assert.match(c.cover,/^https:\/\/(i\.annihil\.us|images\.penguinrandomhouse\.com)\//,id);
+    assert.match(c.url,/^https:\/\/(marvel\.com|prhcomics\.com)\//,id);
+    assert.ok(c.published,id);
+    if(id!=='triumph-1')assert.match(c.read,/^https:\/\/read\.marvel\.com\/#\/book\/\d+$/,id);
+  }
+  assert.match(covers['triumph-1'].coverNote,/reprint/);
+  assert.match(covers['illuminati0-1'].url,/one-shot/);
+  assert.notEqual(covers['illuminati0-1'].url,covers['illuminati-1'].url);
+});
