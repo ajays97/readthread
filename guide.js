@@ -55,7 +55,7 @@
     const art=create(meta.url?'a':'div','issue-art');
     if(meta.url){art.href=meta.url;art.target='_blank';art.rel='noopener';art.setAttribute('aria-label','View '+displayTitle+' issue details');}
     const fallback=create('span','cover-fallback');fallback.append(create('span','mono','MARVEL'),create('strong','',item.title),create('span','mono',item.key==='triumph'?'1989':'#'+item.displayNumber),create('span','fallback-note','Cover unavailable'));art.append(fallback);
-    if(meta.cover){const img=create('img','issue-cover');img.alt=displayTitle+' cover'+(meta.coverNote?' ('+meta.coverNote+')':'');img.width=216;img.height=324;img.loading='lazy';img.decoding='async';img.addEventListener('load',()=>fallback.hidden=true,{once:true});img.addEventListener('error',()=>{img.remove();fallback.hidden=false;},{once:true});img.src=meta.cover;art.append(img);}
+    if(meta.cover){const img=create('img','issue-cover');img.alt=displayTitle+' cover'+(meta.coverNote?' ('+meta.coverNote+')':'');img.width=216;img.height=324;img.loading='lazy';img.decoding='async';img.addEventListener('load',()=>fallback.hidden=true,{once:true});img.addEventListener('error',()=>{if(img.src.includes('/portrait_incredible.')){img.src=img.src.replace('/portrait_incredible.','/portrait_xlarge.');}else{img.remove();fallback.hidden=false;}});img.src=meta.cover;art.append(img);}
     const body=create('div','issue-body');
     const title=create(meta.url?'a':'span','issue-title',displayTitle);
     if(meta.url){title.href=meta.url;title.target='_blank';title.rel='noopener';}

@@ -21,7 +21,7 @@
     const image=document.createElement('div');image.className='chapter-art';
     for(const item of p.items.slice(0,3)){
       const meta=covers[item.id];if(!meta?.cover)continue;
-      const img=document.createElement('img');img.src=meta.cover;img.alt=item.title+' #'+item.displayNumber+' cover';img.loading='lazy';img.decoding='async';img.width=108;img.height=162;image.append(img);
+      const img=document.createElement('img');img.src=meta.cover;img.addEventListener('error',()=>{if(img.src.includes('/portrait_incredible.'))img.src=img.src.replace('/portrait_incredible.','/portrait_xlarge.');else img.hidden=true;});img.alt=item.title+' #'+item.displayNumber+' cover';img.loading='lazy';img.decoding='async';img.width=108;img.height=162;image.append(img);
     }
     const title=document.createElement('strong');title.textContent=p.title;
     const count=document.createElement('span');count.className='mono muted';count.textContent=p.items.length+' issues';
