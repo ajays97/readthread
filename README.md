@@ -1,6 +1,6 @@
 # ReadThread
 
-[ReadThread](https://ajays97.github.io/readthread/) is a Jekyll catalog of comic reading orders. The Nebula layouts render the guides, covers, character pages, universe directories and links as static HTML. Browser JavaScript adds reading paths, progress, search, cover view and Amazon store selection.
+[ReadThread](https://guides.readthread.app/) is a Jekyll catalog of comic reading orders. The Nebula layouts render the guides, covers, character pages, universe directories and links as static HTML. Browser JavaScript adds reading paths, progress, search, cover view and Amazon store selection.
 
 ## Development
 
@@ -24,7 +24,9 @@ bundle exec jekyll build --config _config.yml,_config.guides.yml
 SITE_URL=https://guides.readthread.app/ node --test tests/*.test.js
 ```
 
-Before switching, export any reading progress from the old address. Verify domain ownership in GitHub Pages, confirm the subdomain is free, then set the repository's custom domain to `guides.readthread.app`. Point just the `guides` DNS record to `ajays97.github.io` with a DNS-only CNAME. Leave the apex and other records intact. Run the deployment workflow on `main` after changing the Pages setting, then check the certificate and enable HTTPS enforcement. The Actions deployment does not use a CNAME file.
+The production site uses the root of [guides.readthread.app](https://guides.readthread.app/). Its DNS-only CNAME points to `ajays97.github.io`. The Actions deployment does not use a CNAME file.
+
+After any change to the Pages custom domain, [run the deployment workflow](https://github.com/ajays97/readthread/actions/workflows/deploy.yml) on `main`. Changing the domain alone leaves the previous HTML in place. Check that the homepage and [Time Runs Out](https://guides.readthread.app/time-runs-out.html) load `/assets/styles.css` and scripts under `/assets/` on the custom domain. A request for `/readthread/assets/styles.css` there means the project build is still being served.
 
 ## Publish a guide
 
