@@ -13,7 +13,18 @@ node --test tests/*.test.js
 bundle exec jekyll serve
 ```
 
-Open http://localhost:4000/readthread/. GitHub Actions builds and tests changes and deploys the generated `_site` directory from `main`. Keep the project base path in `_config.yml` aligned with the Pages URL.
+Open http://localhost:4000/readthread/. GitHub Actions tests both deployment addresses. On `main`, it reads the current GitHub Pages settings and publishes the matching build. An unexpected address stops deployment.
+
+## Guides subdomain
+
+The default configuration serves `https://ajays97.github.io/readthread/`. The override in `_config.guides.yml` serves the same paths at `https://guides.readthread.app/` without the project prefix. To check the subdomain build locally, run
+
+```sh
+bundle exec jekyll build --config _config.yml,_config.guides.yml
+SITE_URL=https://guides.readthread.app/ node --test tests/*.test.js
+```
+
+Before switching, export any reading progress from the old address. Verify domain ownership in GitHub Pages, confirm the subdomain is free, then set the repository's custom domain to `guides.readthread.app`. Point just the `guides` DNS record to `ajays97.github.io` with a DNS-only CNAME. Leave the apex and other records intact. Run the deployment workflow on `main` after changing the Pages setting, then check the certificate and enable HTTPS enforcement. The Actions deployment does not use a CNAME file.
 
 ## Publish a guide
 
@@ -25,6 +36,8 @@ Open http://localhost:4000/readthread/. GitHub Actions builds and tests changes 
 6. Build and run the tests before publishing. The catalog and directories are generated from the collections.
 
 ## Reading progress
+
+Under **Your progress → Manage progress**, export the guide's checked issues to a JSON file. Import the file on the new site or device to merge those checks, including optional issues. The file stays local. Preferences remain specific to each browser and origin.
 
 `rt-read-issues-v1` is the shared local checklist for the current browser and site origin. Existing `rt-tro-progress-v2` records take precedence over older grouped `rt-hickman` records during one-time migration. The original records remain untouched. A guide reset removes only that guide's IDs, including shared issues. Theme and Amazon market are site preferences, while paths and views are saved per guide. There is no account, server storage or cross-device sync.
 

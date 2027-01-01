@@ -20,8 +20,16 @@
           <div class="progress-track" role="progressbar" aria-label="Reading path progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="progress-fill"></div></div>
           <p id="progress-label" aria-live="polite" class="muted">0 issues read</p>
           <a id="resume" class="btn primary full" href="#reading-list">Continue reading <span aria-hidden="true">↗</span></a>
-          <button id="reset" class="quiet-btn" type="button">Reset progress</button>
           <p class="storage-note" id="storage-note">Saved on this device.</p>
+          <details class="progress-tools">
+            <summary>Manage progress</summary>
+            <p>Back up this guide to a file. Importing adds read issues and keeps your current checks.</p>
+            <button id="export-progress" class="btn small" type="button">Export</button>
+            <button id="import-progress" class="btn small" type="button">Import</button>
+            <input id="progress-file" type="file" accept=".json,application/json" hidden>
+            <p role="status" id="transfer-status"></p>
+            <button id="reset" class="quiet-btn" type="button">Reset progress</button>
+          </details>
         </div>
         <nav class="panel contents" aria-label="Reading guide contents"><h2>In this guide</h2><div id="phase-nav"></div><div class="nav-separator"></div><a href="#characters">Character guide</a><a href="#collections">Collected editions</a><a href="#extra-reading">After {{ page.title | escape }}</a><a href="#sources">Sources & notes</a></nav>
       </aside>

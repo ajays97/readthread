@@ -3,7 +3,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
-const root=path.join(__dirname,'..','_site');
+const root=process.env.SITE_DIR || path.join(__dirname,'..','_site');
+const base=new URL(process.env.SITE_URL || 'https://ajays97.github.io/readthread/');
 const html=file=>fs.readFileSync(path.join(root,file),'utf8');
 const comics=require('../_data/comics.json');
 const order=require('../_data/orders/time-runs-out.json');
@@ -74,14 +75,22 @@ test('generated pages have unique anchors and valid internal links under the Pag
   const files=fs.readdirSync(root,{recursive:true}).filter(file=>file.endsWith('.html'));
   const pages=new Map(files.map(file=>[file,html(file)]));
   for(const [file,source] of pages){
+    const address=new URL(file.replace(/index\.html$/,''),base);
+    const canonical=source.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    if(file==='hickman-avengers.html'){
+      assert.equal(new URL(canonical,address).href,new URL('time-runs-out.html',base).href);
+    }else{
+      assert.equal(canonical,address.href,file);
+    }
     const ids=[...source.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(ids.length,new Set(ids).size,file);
     assert.doesNotMatch(source,/{%|{{/);
     for(const [,url] of source.matchAll(/(?:href|src)="([^"]*)"/g)){
-      const target=new URL(url,'https://ajays97.github.io/readthread/'+file);
-      if(target.hostname!=='ajays97.github.io')continue;
-      assert.match(target.pathname,/^\/readthread\//,file+' '+url);
-      const dest=target.pathname.slice('/readthread/'.length)+(target.pathname.endsWith('/')?'index.html':'');
+      const target=new URL(url,address);
+      if(![base.hostname,'ajays97.github.io','guides.readthread.app'].includes(target.hostname))continue;
+      assert.equal(target.origin,base.origin,file+' '+url);
+      assert.ok(target.pathname.startsWith(base.pathname),file+' '+url);
+      const dest=target.pathname.slice(base.pathname.length)+(target.pathname.endsWith('/')?'index.html':'');
       assert.ok(fs.existsSync(path.join(root,dest)),file+' '+url);
       if(target.hash)assert.ok(pages.get(dest)?.includes('id="'+target.hash.slice(1)+'"'),file+' '+url);
     }

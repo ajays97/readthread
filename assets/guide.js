@@ -145,6 +145,41 @@
     for (const p of active) if (!p.el.hidden) p.expanded = p.el.open = open;
     updateExpand();
   });
+  const fileInput = byId('progress-file');
+  const status = byId('transfer-status');
+  const guideId = byId('main').dataset.preference;
+  byId('export-progress').addEventListener('click',()=>{
+    const issues = all.map(row=>row.id).filter(state.has);
+    const data = JSON.stringify({format:'readthread-v1',guide:guideId,issues});
+    const url = URL.createObjectURL(new Blob([data],{type:'application/json'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'readthread-'+guideId+'.json';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    status.textContent = 'Backup created with '+issues.length+' read '+(issues.length===1?'issue.':'issues.');
+  });
+  byId('import-progress').addEventListener('click',()=>fileInput.click());
+  fileInput.addEventListener('change',async()=>{
+    const file = fileInput.files[0];
+    if (!file) return;
+    fileInput.value = '';
+    try {
+      if (file.size > 1024*1024) throw new Error();
+      const data = JSON.parse(await file.text());
+      const known = new Set(all.map(row=>row.id));
+      if (data?.format!=='readthread-v1' || data.guide!==guideId ||
+          !Array.isArray(data.issues) || !data.issues.every(id=>known.has(id))) throw new Error();
+      const added = [...new Set(data.issues)].filter(id=>!state.has(id));
+      state.update(added,true);
+      progress();
+      status.textContent = added.length ? 'Added '+added.length+' read '+(added.length===1?'issue.':'issues.') : 'No new issues to add.';
+    } catch {
+      status.textContent = 'Choose a valid ReadThread backup for this guide.';
+    }
+  });
   byId('reset').addEventListener('click',()=>{
     if (confirm('Clear all checks in this guide, including optional reads? Shared issues will also be unchecked in other guides.')) {
       state.update(all.map(r=>r.id),false);

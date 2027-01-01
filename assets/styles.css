@@ -110,6 +110,11 @@ p{color:var(--ink-soft,GrayText)}
 #progress-fill{width:0;height:100%;background:var(--accent,Highlight);transition:width .18s ease;border-radius:4px}
 .progress-panel p{font-size:12px;margin:8px 0 12px}
 .progress-panel .storage-note{font-size:11px;margin:6px 0 0}
+.progress-tools{margin-top:10px;font-size:13px}
+.progress-tools summary{color:var(--accent-ink,LinkText);padding:5px 0}
+.progress-tools .btn{min-width:44%}
+.progress-tools .quiet-btn{display:block}
+.progress-tools [role=status]:empty{margin:0}
 .quiet-btn{border:0;background:none;color:var(--ink-muted,GrayText);padding:8px 0 0;font-size:12px}
 .quiet-btn:hover{color:var(--accent-ink,LinkText)}
 .contents{padding:12px 8px}

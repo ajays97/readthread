@@ -12,22 +12,43 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    env:
+      JEKYLL_ENV: production
     steps:
       - uses: actions/checkout@v6
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
           bundler-cache: true
-      - name: Generate static pages
-        run: bundle exec jekyll build --trace
+      - name: Build and test the GitHub Pages project site
+        run: |
+          bundle exec jekyll build --trace
+          node --test tests/*.test.js
+      - name: Build and test the guides subdomain
+        run: |
+          bundle exec jekyll build --trace --config _config.yml,_config.guides.yml --destination "$RUNNER_TEMP/guides"
+          SITE_DIR="$RUNNER_TEMP/guides" SITE_URL=https://guides.readthread.app/ node --test tests/*.test.js
+      - uses: actions/configure-pages@v6
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        id: pages
+      - name: Select the build matching the current Pages address
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        id: site
         env:
-          JEKYLL_ENV: production
-      - name: Validate catalog, paths, links and generated pages
-        run: node --test tests/*.test.js
+          ADDRESS: ${{ steps.pages.outputs.host }}${{ steps.pages.outputs.base_path }}
+        run: |
+          case "${ADDRESS%/}" in
+            ajays97.github.io/readthread) echo "path=_site" >> "$GITHUB_OUTPUT" ;;
+            guides.readthread.app) echo "path=$RUNNER_TEMP/guides" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Unexpected Pages address: $ADDRESS" >&2; exit 1 ;;
+          esac
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          path: _site
+          path: ${{ steps.site.outputs.path }}
   deploy:
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
