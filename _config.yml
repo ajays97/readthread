@@ -1,0 +1,21 @@
+title: ReadThread
+url: https://ajays97.github.io
+baseurl: /readthread
+collections:
+  guides:
+    output: true
+    permalink: /:name.html
+  characters:
+    output: true
+    permalink: /characters/:name/
+  universes:
+    output: true
+    permalink: /universes/:name/
+defaults:
+  - scope: {path: "", type: guides}
+    values: {layout: guide}
+  - scope: {path: "", type: characters}
+    values: {layout: character}
+  - scope: {path: "", type: universes}
+    values: {layout: universe}
+exclude: [README.md, tests, Gemfile, Gemfile.lock, vendor, node_modules, scripts]

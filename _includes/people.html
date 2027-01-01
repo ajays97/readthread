@@ -1,0 +1,10 @@
+<div class="cast-grid">
+  {% assign people = include.people | sort: 'title' %}
+  {% for person in people %}
+    {% assign issue = site.data.comics[person.debut] %}
+    <a class="cast-card panel directory-card" href="{{ person.url | relative_url }}">
+      <img width="60" height="90" alt="{{ issue.label | escape }} cover" loading="lazy" src="{{ issue.cover | escape }}">
+      <div><h3>{{ person.title | escape }}</h3><p>{{ person.alias | escape }}</p><p class="character-origin">{{ person.origin | escape }}</p></div>
+    </a>
+  {% endfor %}
+</div>

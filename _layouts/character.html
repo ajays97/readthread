@@ -1,0 +1,35 @@
+---
+layout: default
+---
+{% assign world = site.universes | where: 'universe_id', page.universe | first %}
+{% assign issue = site.data.comics[page.debut] %}
+<main id="main" class="container guide-page">
+  <div class="breadcrumb"><a href="{{ '/characters/' | relative_url }}">Characters</a> / <a href="{{ world.url | relative_url }}">{{ world.title | escape }}</a> / {{ page.title | escape }}</div>
+  <section class="guide-hero panel">
+    <div class="guide-hero-text">
+      <p class="eyebrow">{{ page.alias | escape }}</p>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="lead">{{ page.origin | escape }}</p>
+      {{ content }}
+      <div class="actions"><a class="btn primary" href="{{ issue.url | escape }}" target="_blank" rel="noopener">{{ issue.label | escape }} ↗</a></div>
+    </div>
+    <figure class="guide-cover"><img src="{{ issue.cover | escape }}" alt="{{ issue.label | escape }} cover" width="216" height="324"><figcaption>{{ issue.label | escape }}</figcaption></figure>
+  </section>
+  <section class="section-block">
+    <div class="section-head"><h2>In these reading orders</h2></div>
+    {% for guide in site.guides %}
+      {% assign order = site.data.orders[guide.order_id] %}
+      {% assign role = order.cast | where: "profile", page.profile_id | first %}
+      {% if role %}
+        <article class="panel padded profile-context">
+          <h3><a href="{{ guide.url | relative_url }}">{{ guide.title | escape }}</a></h3>
+          <p>{{ role.why | escape }}</p>
+          <div class="actions">
+            <a class="btn" href="{{ guide.url | relative_url }}#phase-{{ role.phase }}">Go to chapter →</a>
+            {% for part in order.phases %}{% assign ids = part.items | map: 'id' %}{% if ids contains page.debut %}<a class="text-link" href="{{ guide.url | relative_url }}#issue-{{ page.debut }}">Find the origin issue →</a>{% endif %}{% endfor %}
+          </div>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </section>
+</main>

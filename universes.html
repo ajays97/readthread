@@ -1,0 +1,12 @@
+---
+layout: default
+title: Universes
+permalink: /universes/
+description: Browse reading orders by comic universe.
+---
+<main id="main" class="container catalog-page guide-page">
+  <section class="catalog-header"><h1>Universes</h1></section>
+  {% for world in site.universes %}
+  <a class="panel padded profile-context" href="{{ world.url | relative_url }}"><h2>{{ world.title | escape }} →</h2><p>{{ world.description | escape }}</p></a>
+  {% endfor %}
+</main>

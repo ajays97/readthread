@@ -1,0 +1,7 @@
+{% assign book = site.data.editions[include.book] %}
+{% assign keywords = book.query | default: include.query %}
+{% assign store = site.data.markets.in.host %}
+<div class="{{ include.style | default: 'retail-links' }}">
+  <a class="retail-link" data-retail="print" target="_blank" rel="noopener" href="https://{{ store }}{% if book.print %}/dp/{{ book.print }}{% else %}/s?k={{ keywords | url_encode }}&amp;i=stripbooks{% endif %}" aria-label="Amazon print options for {{ keywords | escape }}">{% if book.print %}Amazon print{% else %}Amazon search{% endif %} ↗</a>
+  <a class="retail-link" data-retail="kindle" target="_blank" rel="noopener" href="https://{{ store }}{% if book.kindle %}/dp/{{ book.kindle }}{% else %}/s?k={{ book.digitalQuery | default: keywords | url_encode }}&amp;i=digital-text{% endif %}" aria-label="Kindle options for {{ keywords | escape }}">{% if book.kindle %}Kindle edition{% elsif book.digitalQuery %}Find digital volumes{% else %}Kindle search{% endif %} ↗</a>
+</div>

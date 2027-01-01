@@ -1,9 +1,20 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const d=require('../guide-data.js');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const root=path.join(__dirname,'..','_site');
+const html=file=>fs.readFileSync(path.join(root,file),'utf8');
+const comics=require('../_data/comics.json');
+const order=require('../_data/orders/time-runs-out.json');
+const expand=p=>({...p,items:p.items.map(ref=>({...comics[ref.id],...ref}))});
+const phases=order.phases.map(expand),extras=order.extras.map(expand);
+const d={phases,extras,cast:order.cast,allItems:[...phases,...extras].flatMap(p=>p.items),
+  routeItems:key=>phases.filter(p=>order.routes[key].levels.includes(p.level)).flatMap(p=>p.items)};
+const guide=html('time-runs-out.html');
 test('route counts and event ranges',()=>{
   const event=d.routeItems('event'), saga=d.routeItems('saga'), max=d.routeItems('maximum');
-  assert.equal(event.length,20);assert.equal(saga.length,83);assert.ok(max.length>saga.length);
+  assert.equal(event.length,20);assert.equal(saga.length,83);assert.equal(max.length,253);
   assert.deepEqual(event.filter(i=>i.key==='av').map(i=>Number(i.number)),Array.from({length:10},(_,i)=>i+35));
   assert.deepEqual(event.filter(i=>i.key==='na').map(i=>Number(i.number)),Array.from({length:10},(_,i)=>i+24));
   assert.equal(event.at(-1).id,'av-44');assert.ok(saga.every(i=>max.some(x=>x.id===i.id)));
@@ -26,7 +37,7 @@ test('full Fantastic Four and FF run coverage',()=>{
   assert.ok(p.items.some(i=>i.id==='f4-605.1'));
 });
 test('every unique issue and extra has its own cover and catalog link',()=>{
-  const covers=require('../cover-data.js');
+  const covers=Object.fromEntries(d.allItems.map(i=>[i.id,comics[i.id]]));
   assert.deepEqual(Object.keys(covers).sort(),d.allItems.map(x=>x.id).sort());
   assert.equal(new Set(Object.values(covers).map(c=>c.cover)).size,d.allItems.length);
   assert.equal(new Set(Object.values(covers).map(c=>c.url)).size,d.allItems.length);
@@ -40,38 +51,72 @@ test('every unique issue and extra has its own cover and catalog link',()=>{
   assert.match(covers['illuminati0-1'].url,/one-shot/);
   assert.notEqual(covers['illuminati0-1'].url,covers['illuminati-1'].url);
 });
-test('print and Kindle search links cover every issue and distinguish format and series',()=>{
-  const retail=require('../retail-data.js');
-  for(const issue of d.allItems){
-    const specs=retail.issueSpecs(issue);
-    assert.equal(specs.length,2,issue.id);
-    for(const region of Object.keys(retail.markets)){
-      const [print,kindle]=specs.map(spec=>new URL(retail.link(spec,region)));
-      assert.equal(print.hostname,retail.markets[region].host);
-      assert.equal(kindle.hostname,print.hostname);
-      assert.equal(print.searchParams.get('i'),'stripbooks');
-      assert.equal(kindle.searchParams.get('i'),'digital-text');
-      assert.equal(print.searchParams.get('k'),retail.issueQuery(issue));
-      assert.equal(kindle.searchParams.get('k'),retail.issueQuery(issue));
-      assert.equal(print.searchParams.has('tag'),false);
-      assert.ok(print.searchParams.get('k').includes(issue.year),issue.id);
-      if(issue.key!=='triumph')assert.ok(print.searchParams.get('k').includes('#'+issue.displayNumber),issue.id);
+test('generated HTML preserves the issue order, issue-specific links and edition fallbacks',()=>{
+  const rows=[...guide.matchAll(/<li class="issue-row" data-issue="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
+  assert.deepEqual(rows.map(m=>m[1]),d.allItems.map(i=>i.id));
+  for(const [,id,body] of rows){
+    assert.ok(body.includes(comics[id].cover),id);
+    for(const [format,category] of [['print','stripbooks'],['kindle','digital-text']]){
+      const url=new URL(body.match(new RegExp('data-retail="'+format+'"[^>]*href="([^"]+)"'))[1].replaceAll('&amp;','&'));
+      assert.equal(url.hostname,'www.amazon.in');
+      assert.equal(url.searchParams.get('i'),category);
+      assert.equal(url.searchParams.get('k'),comics[id].query);
+      assert.equal(url.searchParams.has('tag'),false);
     }
   }
-  assert.notEqual(retail.issueQuery(d.allItems.find(i=>i.id==='av0-1')),retail.issueQuery(d.allItems.find(i=>i.id==='av-1')));
+  assert.ok(guide.includes('/dp/B00QSDOV9E'));
+  assert.ok(guide.includes('/dp/0785193731'));
+  assert.match(guide,/Avengers\+Time\+Runs\+Out\+Vol\+2\+Jonathan\+Hickman&amp;i=digital-text/);
+  assert.equal((guide.match(/class="cast-card panel"/g)||[]).length,15);
+  assert.ok(html('hickman-avengers.html').includes('time-runs-out.html'));
 });
-test('known collection identifiers use direct links and unverified digital editions use search',()=>{
-  const retail=require('../retail-data.js');
-  for(const id of ['tro1','tro3','tro4','secretWars','doomsday']){
-    const [print,kindle]=retail.collectionSpecs(id);
-    assert.match(retail.link(print),/^https:\/\/www\.amazon\.in\/dp\/[0-9X]{10}$/);
-    assert.match(retail.link(kindle),/^https:\/\/www\.amazon\.in\/dp\/B[A-Z0-9]{9}$/);
+test('generated pages have unique anchors and valid internal links under the Pages base path',()=>{
+  const files=fs.readdirSync(root,{recursive:true}).filter(file=>file.endsWith('.html'));
+  const pages=new Map(files.map(file=>[file,html(file)]));
+  for(const [file,source] of pages){
+    const ids=[...source.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(ids.length,new Set(ids).size,file);
+    assert.doesNotMatch(source,/{%|{{/);
+    for(const [,url] of source.matchAll(/(?:href|src)="([^"]*)"/g)){
+      const target=new URL(url,'https://ajays97.github.io/readthread/'+file);
+      if(target.hostname!=='ajays97.github.io')continue;
+      assert.match(target.pathname,/^\/readthread\//,file+' '+url);
+      const dest=target.pathname.slice('/readthread/'.length)+(target.pathname.endsWith('/')?'index.html':'');
+      assert.ok(fs.existsSync(path.join(root,dest)),file+' '+url);
+      if(target.hash)assert.ok(pages.get(dest)?.includes('id="'+target.hash.slice(1)+'"'),file+' '+url);
+    }
   }
-  const [print,kindle]=retail.collectionSpecs('tro2');
-  assert.equal(retail.link(print),'https://www.amazon.in/dp/0785193731');
-  assert.equal(kindle.label,'Kindle search');
-  assert.equal(new URL(retail.link(kindle)).searchParams.get('i'),'digital-text');
-  const [omnibusPrint,omnibusKindle]=retail.collectionSpecs('avom2');
-  assert.equal(omnibusKindle.label,'Find digital volumes');
-  assert.equal(retail.link(omnibusPrint,'us'),'https://www.amazon.com/dp/1302945491');
+});
+test('both legacy checklists migrate once, shared updates preserve unrelated issues',()=>{
+  function start(saved){
+    const window={localStorage:{getItem:k=>saved[k]??null,setItem:(k,v)=>saved[k]=v},addEventListener(){}};
+    vm.runInNewContext(html('assets/progress.js'),{window,document:{querySelectorAll:()=>[]}});
+    return window.ReadThread;
+  }
+  const old=start({'rt-hickman':'[true]'});
+  assert.ok(old.has('f4-570') && old.has('f4-588') && !old.has('ff-1'));
+  const storage={'rt-tro-progress-v2':'["av-35","na-24"]','rt-hickman':'[true]'};
+  const first=start(storage);
+  assert.ok(first.has('av-35') && !first.has('f4-570'));
+  const second=start(storage);
+  second.update(['another-guide-1'],true);
+  first.update(['av-35'],false);
+  const next=start(storage);
+  assert.ok(next.has('na-24') && next.has('another-guide-1') && !next.has('av-35'));
+});
+test('all orders reference known comics, phases, collections and profiles',()=>{
+  for(const filename of fs.readdirSync(path.join(__dirname,'../_data/orders'))){
+    const data=require('../_data/orders/'+filename);
+    const chapters=[...data.phases,...data.extras];
+    const ids=chapters.flatMap(p=>p.items.map(r=>r.id));
+    assert.equal(ids.length,new Set(ids).size);
+    for(const id of ids)assert.ok(comics[id]?.cover && comics[id]?.query,id);
+    for(const chapter of data.phases)assert.ok(data.routes.maximum.levels.includes(chapter.level));
+    for(const id of data.preview)assert.ok(data.phases.some(p=>p.id===id));
+    for(const role of data.cast){
+      assert.ok(data.phases.some(p=>p.id===role.phase));
+      assert.ok(html('characters/'+role.profile+'/index.html').includes('class="guide-hero panel"'));
+    }
+    for(const entry of [...data.books,...chapters.filter(p=>p.book)])assert.ok(require('../_data/editions.json')[entry.book]);
+  }
 });

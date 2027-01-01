@@ -1,0 +1,36 @@
+{% assign p = include.phase %}
+<details class="phase panel" id="phase-{{ p.id }}" data-phase="{{ p.id }}" data-level="{{ p.level }}" {% unless include.extra %}open{% endunless %}>
+  <summary class="phase-summary">
+    <span class="phase-num mono">{% if include.extra %}↗{% else %}{{ include.ordinal }}{% endif %}</span>
+    <span class="phase-title-block"><span class="phase-title">{{ p.title | escape }}</span><span class="phase-tag">{% case p.level %}{% when 'maximum' %}Backstory{% when 'saga' %}Build-up{% when 'event' %}Main event{% else %}Optional{% endcase %}</span></span>
+    <span class="mono phase-count">{{ p.items.size }} issues</span><span class="chevron">⌄</span>
+  </summary>
+  <div class="phase-body">
+    <p class="phase-intro">{{ p.intro | escape }}</p>
+    {% if p.edition != empty %}<p class="edition-note">{{ p.edition | escape }}</p>{% endif %}
+    {% if p.book %}<div class="phase-retail"><span class="muted">Collected edition</span>{% include retail.html book=p.book %}</div>{% endif %}
+    <ol class="issue-list">
+    {% for ref in p.items %}
+      {% assign comic = site.data.comics[ref.id] %}
+      <li class="issue-row" data-issue="{{ ref.id }}" id="issue-{{ ref.id }}">
+        <div class="issue-marker"><span class="issue-index mono">{{ include.offset | plus: forloop.index }}</span></div>
+        <a class="issue-art" href="{{ comic.url | escape }}" target="_blank" rel="noopener" aria-label="View {{ comic.label | escape }} issue details">
+          <span class="cover-fallback" hidden><strong>{{ comic.label | escape }}</strong><span class="fallback-note">Cover unavailable</span></span>
+          <img class="issue-cover" alt="{{ comic.label | escape }} cover" width="216" height="324" loading="lazy" decoding="async" src="{{ comic.cover | escape }}">
+        </a>
+        <div class="issue-body">
+          <a class="issue-title" href="{{ comic.url | escape }}" target="_blank" rel="noopener">{{ comic.label | escape }}</a>
+          <div class="issue-meta"><span class="issue-year">{{ comic.year }} series</span><span class="issue-date">{{ comic.published }}</span></div>
+          {% if comic.coverNote %}<span class="cover-note">{{ comic.coverNote | escape }}</span>{% endif %}
+          {% if ref.note %}<p class="issue-note">{{ ref.note | escape }}</p>{% endif %}
+          {% include retail.html query=comic.query %}
+        </div>
+        <div class="issue-actions">
+          <label class="issue-label"><input class="issue-check" type="checkbox" aria-label="Mark {{ comic.label | escape }} ({{ comic.year }} series) as read"><span>Read</span></label>
+          <a class="issue-read-link" href="{{ comic.read | default: comic.url | escape }}" target="_blank" rel="noopener">{% if comic.read %}Marvel Unlimited{% else %}Edition details{% endif %} ↗</a>
+        </div>
+      </li>
+    {% endfor %}
+    </ol>
+  </div>
+</details>

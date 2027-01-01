@@ -1,0 +1,1368 @@
+{
+  "routes": {
+    "maximum": {
+      "name": "Maximum payoff",
+      "description": "Origins, fractured alliances, Fantastic Four, Ultimate universe, full Avengers buildup and the event.",
+      "levels": [
+        "maximum",
+        "saga",
+        "event"
+      ]
+    },
+    "saga": {
+      "name": "Full Avengers saga",
+      "description": "Hickman’s complete core Avengers / New Avengers run, Infinity, and Time Runs Out.",
+      "levels": [
+        "saga",
+        "event"
+      ]
+    },
+    "event": {
+      "name": "Event only",
+      "description": "The final four collected volumes, for readers who already know the buildup.",
+      "levels": [
+        "event"
+      ]
+    }
+  },
+  "phases": [
+    {
+      "id": "origins",
+      "title": "Character origins",
+      "level": "maximum",
+      "intro": "Meet the people whose beliefs, loyalties and rivalries shape the endgame. These are selected first appearances, origins and defining stories—not complete character histories.",
+      "edition": "Classic issues are available in different reprints; the series start-year distinguishes them from relaunches.",
+      "items": [
+        {
+          "id": "namor-1",
+          "note": "Namor’s Golden Age debut."
+        },
+        {
+          "id": "cap0-1",
+          "note": "Steve Rogers: duty before power."
+        },
+        {
+          "id": "ff0-1",
+          "note": "Reed Richards and his family: exploration and responsibility."
+        },
+        {
+          "id": "ff0-4",
+          "note": "Namor: the volatile relationship between Atlantis and the surface."
+        },
+        {
+          "id": "ff0-5",
+          "note": "Victor von Doom and Reed’s rivalry begins."
+        },
+        {
+          "id": "thor0-83",
+          "note": "Thor: a god learning humility."
+        },
+        {
+          "id": "tos-39",
+          "note": "Tony Stark: the burden of invention."
+        },
+        {
+          "id": "strange-110",
+          "note": "Stephen Strange: introduction, then his origin."
+        },
+        {
+          "id": "strange-115",
+          "note": "Stephen Strange: introduction, then his origin."
+        },
+        {
+          "id": "xmen-1",
+          "note": "Beast and the original X-Men."
+        },
+        {
+          "id": "av0-1",
+          "note": "Avengers formed; Steve joins the modern team."
+        },
+        {
+          "id": "av0-4",
+          "note": "Avengers formed; Steve joins the modern team."
+        },
+        {
+          "id": "ffAnnual-2",
+          "note": "The classic origin of Doctor Doom."
+        },
+        {
+          "id": "ff0-45",
+          "note": "Black Bolt, Medusa and the Inhuman royal family."
+        },
+        {
+          "id": "ff0-46",
+          "note": "Black Bolt, Medusa and the Inhuman royal family."
+        },
+        {
+          "id": "ff0-47",
+          "note": "Black Bolt, Medusa and the Inhuman royal family."
+        },
+        {
+          "id": "ff0-52",
+          "note": "T’Challa, Wakanda and the Panther legacy."
+        },
+        {
+          "id": "ff0-53",
+          "note": "T’Challa, Wakanda and the Panther legacy."
+        },
+        {
+          "id": "capClassic-117",
+          "note": "Sam Wilson’s debut and early alliance with Steve Rogers."
+        },
+        {
+          "id": "capClassic-118",
+          "note": "Sam Wilson’s debut and early alliance with Steve Rogers."
+        },
+        {
+          "id": "capClassic-119",
+          "note": "Sam Wilson’s debut and early alliance with Steve Rogers."
+        },
+        {
+          "id": "ironClassic-55",
+          "note": "Thanos’s first appearance."
+        },
+        {
+          "id": "gauntlet-1",
+          "note": "Thanos and the cosmic power of the Infinity Gems."
+        },
+        {
+          "id": "gauntlet-2",
+          "note": "Thanos and the cosmic power of the Infinity Gems."
+        },
+        {
+          "id": "gauntlet-3",
+          "note": "Thanos and the cosmic power of the Infinity Gems."
+        },
+        {
+          "id": "gauntlet-4",
+          "note": "Thanos and the cosmic power of the Infinity Gems."
+        },
+        {
+          "id": "gauntlet-5",
+          "note": "Thanos and the cosmic power of the Infinity Gems."
+        },
+        {
+          "id": "gauntlet-6",
+          "note": "Thanos and the cosmic power of the Infinity Gems."
+        },
+        {
+          "id": "blackpanther-1",
+          "note": "Shuri’s introduction and a modern Wakandan origin arc."
+        },
+        {
+          "id": "blackpanther-2",
+          "note": "Shuri’s introduction and a modern Wakandan origin arc."
+        },
+        {
+          "id": "blackpanther-3",
+          "note": "Shuri’s introduction and a modern Wakandan origin arc."
+        },
+        {
+          "id": "blackpanther-4",
+          "note": "Shuri’s introduction and a modern Wakandan origin arc."
+        },
+        {
+          "id": "blackpanther-5",
+          "note": "Shuri’s introduction and a modern Wakandan origin arc."
+        },
+        {
+          "id": "blackpanther-6",
+          "note": "Shuri’s introduction and a modern Wakandan origin arc."
+        },
+        {
+          "id": "shuri-1",
+          "note": "Shuri’s path to the Panther mantle."
+        },
+        {
+          "id": "shuri-2",
+          "note": "Shuri’s path to the Panther mantle."
+        },
+        {
+          "id": "shuri-3",
+          "note": "Shuri’s path to the Panther mantle."
+        },
+        {
+          "id": "shuri-4",
+          "note": "Shuri’s path to the Panther mantle."
+        },
+        {
+          "id": "shuri-5",
+          "note": "Shuri’s path to the Panther mantle."
+        },
+        {
+          "id": "shuri-6",
+          "note": "Shuri’s path to the Panther mantle."
+        },
+        {
+          "id": "triumph-1",
+          "note": "Why Doom and Strange are linked by science, sorcery and ambition."
+        }
+      ]
+    },
+    {
+      "id": "fractures",
+      "title": "The fractured alliance",
+      "level": "maximum",
+      "intro": "The Illuminati operate outside public accountability. The aftermath of the heroes’ earlier disputes—and the conflict between Wakanda and Atlantis—makes the later crisis personal.",
+      "edition": "New Avengers: Illuminati; Civil War; Avengers vs. X-Men (main event only).",
+      "items": [
+        {
+          "id": "illuminati0-1",
+          "note": "Introduces the secret alliance and its founding premise."
+        },
+        {
+          "id": "illuminati-1",
+          "note": "Earlier interventions and the group’s methods."
+        },
+        {
+          "id": "illuminati-2",
+          "note": "Earlier interventions and the group’s methods."
+        },
+        {
+          "id": "illuminati-3",
+          "note": "Earlier interventions and the group’s methods."
+        },
+        {
+          "id": "illuminati-4",
+          "note": "Earlier interventions and the group’s methods."
+        },
+        {
+          "id": "illuminati-5",
+          "note": "Earlier interventions and the group’s methods."
+        },
+        {
+          "id": "civil-1",
+          "note": "Understand Steve and Tony’s competing views of responsibility."
+        },
+        {
+          "id": "civil-2",
+          "note": "Understand Steve and Tony’s competing views of responsibility."
+        },
+        {
+          "id": "civil-3",
+          "note": "Understand Steve and Tony’s competing views of responsibility."
+        },
+        {
+          "id": "civil-4",
+          "note": "Understand Steve and Tony’s competing views of responsibility."
+        },
+        {
+          "id": "civil-5",
+          "note": "Understand Steve and Tony’s competing views of responsibility."
+        },
+        {
+          "id": "civil-6",
+          "note": "Understand Steve and Tony’s competing views of responsibility."
+        },
+        {
+          "id": "civil-7",
+          "note": "Understand Steve and Tony’s competing views of responsibility."
+        },
+        {
+          "id": "avx-0",
+          "note": "The war that strains Wakanda, Atlantis and the mutant community; #8 is especially relevant."
+        },
+        {
+          "id": "avx-1",
+          "note": "The war that strains Wakanda, Atlantis and the mutant community; #8 is especially relevant."
+        },
+        {
+          "id": "avx-2",
+          "note": "The war that strains Wakanda, Atlantis and the mutant community; #8 is especially relevant."
+        },
+        {
+          "id": "avx-3",
+          "note": "The war that strains Wakanda, Atlantis and the mutant community; #8 is especially relevant."
+        },
+        {
+          "id": "avx-4",
+          "note": "The war that strains Wakanda, Atlantis and the mutant community; #8 is especially relevant."
+        },
+        {
+          "id": "avx-5",
+          "note": "The war that strains Wakanda, Atlantis and the mutant community; #8 is especially relevant."
+        },
+        {
+          "id": "avx-6",
+          "note": "The war that strains Wakanda, Atlantis and the mutant community; #8 is especially relevant."
+        },
+        {
+          "id": "avx-7",
+          "note": "The war that strains Wakanda, Atlantis and the mutant community; #8 is especially relevant."
+        },
+        {
+          "id": "avx-8",
+          "note": "The war that strains Wakanda, Atlantis and the mutant community; #8 is especially relevant."
+        },
+        {
+          "id": "avx-9",
+          "note": "The war that strains Wakanda, Atlantis and the mutant community; #8 is especially relevant."
+        },
+        {
+          "id": "avx-10",
+          "note": "The war that strains Wakanda, Atlantis and the mutant community; #8 is especially relevant."
+        },
+        {
+          "id": "avx-11",
+          "note": "The war that strains Wakanda, Atlantis and the mutant community; #8 is especially relevant."
+        },
+        {
+          "id": "avx-12",
+          "note": "The war that strains Wakanda, Atlantis and the mutant community; #8 is especially relevant."
+        }
+      ]
+    },
+    {
+      "id": "fantastic",
+      "title": "Fantastic Four & FF",
+      "level": "maximum",
+      "intro": "Hickman’s earlier family saga establishes Reed’s worldview, the limits of intellect, the Future Foundation and the importance of alternate realities. The interleaved run pays off beyond the event itself.",
+      "edition": "Fantastic Four by Jonathan Hickman Omnibus Vols. 1–2 (includes bonus material); use the numbered issues here for the main narrative.",
+      "items": [
+        {
+          "id": "drff-1",
+          "note": "Prologue to Hickman’s run."
+        },
+        {
+          "id": "drff-2",
+          "note": "Prologue to Hickman’s run."
+        },
+        {
+          "id": "drff-3",
+          "note": "Prologue to Hickman’s run."
+        },
+        {
+          "id": "drff-4",
+          "note": "Prologue to Hickman’s run."
+        },
+        {
+          "id": "drff-5",
+          "note": "Prologue to Hickman’s run."
+        },
+        {
+          "id": "f4-570",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-571",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-572",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-573",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-574",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-575",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-576",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-577",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-578",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-579",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-580",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-581",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-582",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-583",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-584",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-585",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-586",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-587",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "f4-588",
+          "note": "Reed confronts the costs of solving the impossible."
+        },
+        {
+          "id": "ff-1",
+          "note": "A new foundation takes shape."
+        },
+        {
+          "id": "ff-2",
+          "note": "A new foundation takes shape."
+        },
+        {
+          "id": "ff-3",
+          "note": "A new foundation takes shape."
+        },
+        {
+          "id": "ff-4",
+          "note": "A new foundation takes shape."
+        },
+        {
+          "id": "ff-5",
+          "note": "A new foundation takes shape."
+        },
+        {
+          "id": "ff-6",
+          "note": "A new foundation takes shape."
+        },
+        {
+          "id": "ff-7",
+          "note": "A new foundation takes shape."
+        },
+        {
+          "id": "ff-8",
+          "note": "A new foundation takes shape."
+        },
+        {
+          "id": "ff-9",
+          "note": "A new foundation takes shape."
+        },
+        {
+          "id": "ff-10",
+          "note": "A new foundation takes shape."
+        },
+        {
+          "id": "ff-11",
+          "note": "A new foundation takes shape."
+        },
+        {
+          "id": "f4-600"
+        },
+        {
+          "id": "ff-12"
+        },
+        {
+          "id": "f4-601"
+        },
+        {
+          "id": "ff-13"
+        },
+        {
+          "id": "f4-602"
+        },
+        {
+          "id": "ff-14"
+        },
+        {
+          "id": "f4-603"
+        },
+        {
+          "id": "ff-15"
+        },
+        {
+          "id": "f4-604"
+        },
+        {
+          "id": "ff-16"
+        },
+        {
+          "id": "f4-605"
+        },
+        {
+          "id": "f4-605.1"
+        },
+        {
+          "id": "f4-606"
+        },
+        {
+          "id": "ff-17"
+        },
+        {
+          "id": "ff-18"
+        },
+        {
+          "id": "f4-607"
+        },
+        {
+          "id": "f4-608"
+        },
+        {
+          "id": "ff-19"
+        },
+        {
+          "id": "ff-20"
+        },
+        {
+          "id": "ff-21"
+        },
+        {
+          "id": "f4-609"
+        },
+        {
+          "id": "f4-610"
+        },
+        {
+          "id": "ff-22"
+        },
+        {
+          "id": "f4-611"
+        },
+        {
+          "id": "ff-23"
+        }
+      ]
+    },
+    {
+      "id": "ultimate",
+      "title": "A different Earth",
+      "level": "maximum",
+      "intro": "Meet Reed Richards in the Ultimate universe (Earth-1610). A different history produces a very different perspective. Read this branch before the Avengers endgame; its relevance becomes clear later.",
+      "edition": "Ultimate Fantastic Four Vol. 1; Ultimate Comics: Doomsday; Ultimate Comics: Ultimates Vols. 1–2.",
+      "items": [
+        {
+          "id": "uff-1",
+          "note": "The Ultimate team’s origin."
+        },
+        {
+          "id": "uff-2",
+          "note": "The Ultimate team’s origin."
+        },
+        {
+          "id": "uff-3",
+          "note": "The Ultimate team’s origin."
+        },
+        {
+          "id": "uff-4",
+          "note": "The Ultimate team’s origin."
+        },
+        {
+          "id": "uff-5",
+          "note": "The Ultimate team’s origin."
+        },
+        {
+          "id": "uff-6",
+          "note": "The Ultimate team’s origin."
+        },
+        {
+          "id": "enemy-1",
+          "note": "The first chapter of the Ultimate Enemy trilogy."
+        },
+        {
+          "id": "enemy-2",
+          "note": "The first chapter of the Ultimate Enemy trilogy."
+        },
+        {
+          "id": "enemy-3",
+          "note": "The first chapter of the Ultimate Enemy trilogy."
+        },
+        {
+          "id": "enemy-4",
+          "note": "The first chapter of the Ultimate Enemy trilogy."
+        },
+        {
+          "id": "mystery-1",
+          "note": "The trilogy continues."
+        },
+        {
+          "id": "mystery-2",
+          "note": "The trilogy continues."
+        },
+        {
+          "id": "mystery-3",
+          "note": "The trilogy continues."
+        },
+        {
+          "id": "mystery-4",
+          "note": "The trilogy continues."
+        },
+        {
+          "id": "ud-1",
+          "note": "The trilogy concludes."
+        },
+        {
+          "id": "ud-2",
+          "note": "The trilogy concludes."
+        },
+        {
+          "id": "ud-3",
+          "note": "The trilogy concludes."
+        },
+        {
+          "id": "ud-4",
+          "note": "The trilogy concludes."
+        },
+        {
+          "id": "ult-1",
+          "note": "Hickman’s Ultimate universe run, with the City and its consequences."
+        },
+        {
+          "id": "ult-2",
+          "note": "Hickman’s Ultimate universe run, with the City and its consequences."
+        },
+        {
+          "id": "ult-3",
+          "note": "Hickman’s Ultimate universe run, with the City and its consequences."
+        },
+        {
+          "id": "ult-4",
+          "note": "Hickman’s Ultimate universe run, with the City and its consequences."
+        },
+        {
+          "id": "ult-5",
+          "note": "Hickman’s Ultimate universe run, with the City and its consequences."
+        },
+        {
+          "id": "ult-6",
+          "note": "Hickman’s Ultimate universe run, with the City and its consequences."
+        },
+        {
+          "id": "ult-7",
+          "note": "Hickman’s Ultimate universe run, with the City and its consequences."
+        },
+        {
+          "id": "ult-8",
+          "note": "Hickman’s Ultimate universe run, with the City and its consequences."
+        },
+        {
+          "id": "ult-9",
+          "note": "Hickman’s Ultimate universe run, with the City and its consequences."
+        },
+        {
+          "id": "ult-10",
+          "note": "Hickman’s Ultimate universe run, with the City and its consequences."
+        },
+        {
+          "id": "ult-11",
+          "note": "Hickman’s Ultimate universe run, with the City and its consequences."
+        },
+        {
+          "id": "ult-12",
+          "note": "Hickman’s Ultimate universe run, with the City and its consequences."
+        }
+      ]
+    },
+    {
+      "id": "everything",
+      "title": "Everything Dies",
+      "level": "saga",
+      "intro": "Two parallel books begin: the public Avengers prepare for greater threats while the Illuminati confront a problem no one can solve alone.",
+      "edition": "Avengers by Jonathan Hickman Omnibus Vol. 1; New Avengers Vol. 1: Everything Dies; Avengers Vols. 1–2.",
+      "items": [
+        {
+          "id": "na-1",
+          "note": "The initial mystery and the reunion of the Illuminati."
+        },
+        {
+          "id": "na-2",
+          "note": "The initial mystery and the reunion of the Illuminati."
+        },
+        {
+          "id": "na-3",
+          "note": "The initial mystery and the reunion of the Illuminati."
+        },
+        {
+          "id": "av-1",
+          "note": "The Avengers expand their mission and roster."
+        },
+        {
+          "id": "av-2",
+          "note": "The Avengers expand their mission and roster."
+        },
+        {
+          "id": "av-3",
+          "note": "The Avengers expand their mission and roster."
+        },
+        {
+          "id": "av-4",
+          "note": "The Avengers expand their mission and roster."
+        },
+        {
+          "id": "na-4"
+        },
+        {
+          "id": "av-5"
+        },
+        {
+          "id": "na-5"
+        },
+        {
+          "id": "na-6"
+        },
+        {
+          "id": "av-6",
+          "note": "The larger cosmic puzzle begins to emerge."
+        },
+        {
+          "id": "av-7",
+          "note": "The larger cosmic puzzle begins to emerge."
+        },
+        {
+          "id": "av-8",
+          "note": "The larger cosmic puzzle begins to emerge."
+        },
+        {
+          "id": "av-9",
+          "note": "The larger cosmic puzzle begins to emerge."
+        },
+        {
+          "id": "av-10",
+          "note": "The larger cosmic puzzle begins to emerge."
+        },
+        {
+          "id": "av-11",
+          "note": "The larger cosmic puzzle begins to emerge."
+        },
+        {
+          "id": "av-12",
+          "note": "The larger cosmic puzzle begins to emerge."
+        },
+        {
+          "id": "av-13",
+          "note": "The larger cosmic puzzle begins to emerge."
+        }
+      ]
+    },
+    {
+      "id": "infinity",
+      "title": "Infinity",
+      "level": "saga",
+      "intro": "Follow the Avengers’ cosmic campaign and an Earthbound crisis together. Alternate between the event and the two ongoing series so the parallel threads land in context.",
+      "edition": "Infinity collected edition (look for Avengers #14–23, New Avengers #7–12, Infinity #1–6; some overlap with the previous volumes).",
+      "items": [
+        {
+          "id": "na-7"
+        },
+        {
+          "id": "av-14",
+          "note": "Prelude to Infinity."
+        },
+        {
+          "id": "av-15",
+          "note": "Prelude to Infinity."
+        },
+        {
+          "id": "av-16",
+          "note": "Prelude to Infinity."
+        },
+        {
+          "id": "av-17",
+          "note": "Prelude to Infinity."
+        },
+        {
+          "id": "na-8"
+        },
+        {
+          "id": "inf-1"
+        },
+        {
+          "id": "av-18"
+        },
+        {
+          "id": "na-9"
+        },
+        {
+          "id": "inf-2"
+        },
+        {
+          "id": "av-19"
+        },
+        {
+          "id": "na-10"
+        },
+        {
+          "id": "inf-3"
+        },
+        {
+          "id": "av-20"
+        },
+        {
+          "id": "inf-4"
+        },
+        {
+          "id": "av-21"
+        },
+        {
+          "id": "na-11"
+        },
+        {
+          "id": "inf-5"
+        },
+        {
+          "id": "av-22"
+        },
+        {
+          "id": "av-23"
+        },
+        {
+          "id": "inf-6"
+        },
+        {
+          "id": "na-12"
+        }
+      ]
+    },
+    {
+      "id": "aftermath",
+      "title": "After Infinity",
+      "level": "saga",
+      "intro": "The cosmic campaign gives way to the ongoing problem of the multiverse. The two books approach the same dilemma from increasingly different perspectives.",
+      "edition": "Avengers Vol. 5: Adapt or Die; New Avengers Vol. 3: Other Worlds (includes 13.INH).",
+      "items": [
+        {
+          "id": "na-13"
+        },
+        {
+          "id": "na-14"
+        },
+        {
+          "id": "na-15"
+        },
+        {
+          "id": "av-24"
+        },
+        {
+          "id": "av-25"
+        },
+        {
+          "id": "av-26"
+        },
+        {
+          "id": "av-27"
+        },
+        {
+          "id": "av-28"
+        },
+        {
+          "id": "na-16"
+        },
+        {
+          "id": "na-17"
+        }
+      ]
+    },
+    {
+      "id": "original-sin",
+      "title": "Secrets and succession",
+      "level": "maximum",
+      "intro": "Optional context for the changing status of familiar heroes around the crossover and the coming time jump. The core Avengers issues contain what you need if you skip this branch.",
+      "edition": "Original Sin; Captain America: The Tomorrow Soldier.",
+      "items": [
+        {
+          "id": "sin-1",
+          "note": "The crossover behind Avengers #29–34; some events overlap."
+        },
+        {
+          "id": "sin-2",
+          "note": "The crossover behind Avengers #29–34; some events overlap."
+        },
+        {
+          "id": "sin-3",
+          "note": "The crossover behind Avengers #29–34; some events overlap."
+        },
+        {
+          "id": "sin-4",
+          "note": "The crossover behind Avengers #29–34; some events overlap."
+        },
+        {
+          "id": "sin-5",
+          "note": "The crossover behind Avengers #29–34; some events overlap."
+        },
+        {
+          "id": "sin-6",
+          "note": "The crossover behind Avengers #29–34; some events overlap."
+        },
+        {
+          "id": "sin-7",
+          "note": "The crossover behind Avengers #29–34; some events overlap."
+        },
+        {
+          "id": "sin-8",
+          "note": "The crossover behind Avengers #29–34; some events overlap."
+        },
+        {
+          "id": "cap-21",
+          "note": "Context for Steve Rogers and Sam Wilson’s changing roles."
+        },
+        {
+          "id": "cap-22",
+          "note": "Context for Steve Rogers and Sam Wilson’s changing roles."
+        },
+        {
+          "id": "cap-23",
+          "note": "Context for Steve Rogers and Sam Wilson’s changing roles."
+        },
+        {
+          "id": "cap-24",
+          "note": "Context for Steve Rogers and Sam Wilson’s changing roles."
+        },
+        {
+          "id": "cap-25",
+          "note": "Context for Steve Rogers and Sam Wilson’s changing roles."
+        }
+      ]
+    },
+    {
+      "id": "perfect-world",
+      "title": "A Perfect World",
+      "level": "saga",
+      "intro": "Read the last pre-jump Avengers and New Avengers arcs. The relationship between the two teams and the ethics of their mission come under greater strain.",
+      "edition": "Avengers Vol. 6: Infinite Avengers; New Avengers Vol. 4: A Perfect World.",
+      "items": [
+        {
+          "id": "av-29",
+          "note": "The Avengers’ perspective on the accumulating secrets."
+        },
+        {
+          "id": "av-30",
+          "note": "The Avengers’ perspective on the accumulating secrets."
+        },
+        {
+          "id": "av-31",
+          "note": "The Avengers’ perspective on the accumulating secrets."
+        },
+        {
+          "id": "av-32",
+          "note": "The Avengers’ perspective on the accumulating secrets."
+        },
+        {
+          "id": "av-33",
+          "note": "The Avengers’ perspective on the accumulating secrets."
+        },
+        {
+          "id": "av-34",
+          "note": "The Avengers’ perspective on the accumulating secrets."
+        },
+        {
+          "id": "na-18",
+          "note": "The Illuminati’s perspective reaches a turning point."
+        },
+        {
+          "id": "na-19",
+          "note": "The Illuminati’s perspective reaches a turning point."
+        },
+        {
+          "id": "na-20",
+          "note": "The Illuminati’s perspective reaches a turning point."
+        },
+        {
+          "id": "na-21",
+          "note": "The Illuminati’s perspective reaches a turning point."
+        },
+        {
+          "id": "na-22",
+          "note": "The Illuminati’s perspective reaches a turning point."
+        },
+        {
+          "id": "na-23",
+          "note": "The Illuminati’s perspective reaches a turning point."
+        }
+      ]
+    },
+    {
+      "id": "tro1",
+      "title": "Time Runs Out · Volume 1",
+      "level": "event",
+      "intro": "Eight months later. Enter the changed world through alternating accounts from both books. The story expects you to discover what happened rather than learn every answer immediately.",
+      "edition": "Time Runs Out Vol. 1 — Avengers #35–37; New Avengers #24–25.",
+      "book": "tro1",
+      "items": [
+        {
+          "id": "av-35"
+        },
+        {
+          "id": "na-24"
+        },
+        {
+          "id": "av-36"
+        },
+        {
+          "id": "na-25"
+        },
+        {
+          "id": "av-37"
+        }
+      ]
+    },
+    {
+      "id": "tro2",
+      "title": "Time Runs Out · Volume 2",
+      "level": "event",
+      "intro": "The opposing strategies begin to converge. Keep the two titles interleaved as the alliances and stakes evolve.",
+      "edition": "Time Runs Out Vol. 2 — Avengers #38–39; New Avengers #26–28.",
+      "book": "tro2",
+      "items": [
+        {
+          "id": "na-26"
+        },
+        {
+          "id": "av-38"
+        },
+        {
+          "id": "na-27"
+        },
+        {
+          "id": "av-39"
+        },
+        {
+          "id": "na-28"
+        }
+      ]
+    },
+    {
+      "id": "tro3",
+      "title": "Time Runs Out · Volume 3",
+      "level": "event",
+      "intro": "The wider picture comes into focus. This is where the earlier cosmic and Earthbound threads become especially important.",
+      "edition": "Time Runs Out Vol. 3 — Avengers #40–42; New Avengers #29–30.",
+      "book": "tro3",
+      "items": [
+        {
+          "id": "av-40"
+        },
+        {
+          "id": "na-29"
+        },
+        {
+          "id": "av-41"
+        },
+        {
+          "id": "na-30"
+        },
+        {
+          "id": "av-42"
+        }
+      ]
+    },
+    {
+      "id": "tro4",
+      "title": "Time Runs Out · Volume 4",
+      "level": "event",
+      "intro": "The final approach. Save the last Avengers issue for the end of this guide, then move straight into Secret Wars.",
+      "edition": "Time Runs Out Vol. 4 — Avengers #43–44; New Avengers #31–33.",
+      "book": "tro4",
+      "items": [
+        {
+          "id": "na-31"
+        },
+        {
+          "id": "na-32"
+        },
+        {
+          "id": "av-43"
+        },
+        {
+          "id": "na-33"
+        },
+        {
+          "id": "av-44"
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "id": "gap",
+      "title": "Before Time Runs Out",
+      "level": "extra",
+      "intro": "These stories revisit the eight-month gap. Read them after the main event to preserve the intended mysteries; they are not prerequisites.",
+      "edition": "Avengers World: Before Time Runs Out; Captain America & the Mighty Avengers: Last Days.",
+      "items": [
+        {
+          "id": "aw-17"
+        },
+        {
+          "id": "aw-18"
+        },
+        {
+          "id": "aw-19"
+        },
+        {
+          "id": "aw-20"
+        },
+        {
+          "id": "aw-21"
+        },
+        {
+          "id": "mighty-8",
+          "note": "A different perspective on events near New Avengers #28."
+        }
+      ]
+    },
+    {
+      "id": "secret-wars",
+      "title": "Secret Wars (2015)",
+      "level": "extra",
+      "intro": "The direct continuation and thematic conclusion to Hickman’s long-running Marvel story. Read the optional Free Comic Book Day prologue, then the nine-issue main series.",
+      "edition": "Secret Wars (2015) collected edition; not the similarly named 1984 or 1985 events.",
+      "book": "secretWars",
+      "items": [
+        {
+          "id": "fcbd-0",
+          "note": "Optional prologue, also catalogued as Free Comic Book Day 2015 (Secret Wars) #1."
+        },
+        {
+          "id": "sw-1"
+        },
+        {
+          "id": "sw-2"
+        },
+        {
+          "id": "sw-3"
+        },
+        {
+          "id": "sw-4"
+        },
+        {
+          "id": "sw-5"
+        },
+        {
+          "id": "sw-6"
+        },
+        {
+          "id": "sw-7"
+        },
+        {
+          "id": "sw-8"
+        },
+        {
+          "id": "sw-9"
+        }
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "profile": "tchalla",
+      "why": "A scientist and sovereign whose duty to Wakanda complicates every decision. His history with Namor is unusually important.",
+      "phase": "origins"
+    },
+    {
+      "profile": "shuri",
+      "why": "T’Challa’s sister and a leader in her own right. Know the legacy and responsibilities she has inherited before the crisis.",
+      "phase": "origins"
+    },
+    {
+      "profile": "namor",
+      "why": "Atlantis’s ruler has long been torn between the surface world and his people. Avengers vs. X-Men supplies the immediate political tension.",
+      "phase": "origins"
+    },
+    {
+      "profile": "reed-richards",
+      "why": "A brilliant scientist and family man. Hickman’s earlier Fantastic Four run explains why seemingly unsolvable problems carry such personal weight.",
+      "phase": "fantastic"
+    },
+    {
+      "profile": "tony-stark",
+      "why": "His instinct to build a solution contrasts with Steve’s insistence on moral limits. Civil War sets the precedent.",
+      "phase": "fractures"
+    },
+    {
+      "profile": "steve-rogers",
+      "why": "The ethical center of the Avengers. His loyalties and principles are central to the conflict between the teams.",
+      "phase": "origins"
+    },
+    {
+      "profile": "stephen-strange",
+      "why": "The Illuminati member whose expertise reaches beyond science. Triumph and Torment builds his connection with Doom.",
+      "phase": "origins"
+    },
+    {
+      "profile": "victor-von-doom",
+      "why": "A ruler whose intellect rivals Reed’s and whose ambitions extend to magic. Books of Doom #1–6 is a deeper optional origin retelling.",
+      "phase": "origins"
+    },
+    {
+      "profile": "black-bolt",
+      "why": "Leader of the Inhumans. His royal obligations contextualize his choices during Infinity and afterward.",
+      "phase": "origins"
+    },
+    {
+      "profile": "hank-mccoy",
+      "why": "A scientist caught between mutant interests and the duties of the Illuminati. Avengers vs. X-Men adds immediate background.",
+      "phase": "fractures"
+    },
+    {
+      "profile": "ultimate-reed",
+      "why": "A parallel version of a familiar character. The Ultimate Enemy trilogy and Hickman’s Ultimates explain why his world matters.",
+      "phase": "ultimate"
+    },
+    {
+      "profile": "thor",
+      "why": "His identity and responsibility develop across the cosmic Avengers story. Original Sin adds context around the later status quo.",
+      "phase": "original-sin"
+    },
+    {
+      "profile": "thanos",
+      "why": "His long relationship with cosmic power establishes the stakes when he enters the Infinity storyline.",
+      "phase": "origins"
+    },
+    {
+      "profile": "sam-wilson",
+      "why": "His partnership with Steve Rogers gives the later changes in the Avengers’ leadership personal meaning.",
+      "phase": "origins"
+    },
+    {
+      "profile": "hyperion-starbrand-nightmask",
+      "why": "Their origins and relevance are established inside the saga. No earlier incarnations are required.",
+      "phase": "everything"
+    }
+  ],
+  "books": [
+    {
+      "book": "tro1",
+      "section": "Event only",
+      "description": "Avengers #35–37; New Avengers #24–25."
+    },
+    {
+      "book": "tro2",
+      "section": "Event only",
+      "description": "Avengers #38–39; New Avengers #26–28."
+    },
+    {
+      "book": "tro3",
+      "section": "Event only",
+      "description": "Avengers #40–42; New Avengers #29–30."
+    },
+    {
+      "book": "tro4",
+      "section": "Event only",
+      "description": "Avengers #43–44; New Avengers #31–33."
+    },
+    {
+      "book": "avom1",
+      "section": "Full saga",
+      "description": "Avengers #1–23, New Avengers #1–12 and Infinity #1–6, plus bonus material."
+    },
+    {
+      "book": "avom2",
+      "section": "Full saga",
+      "description": "Avengers #24–44 and New Avengers #13–33; includes the entire Time Runs Out event."
+    },
+    {
+      "book": "ffom1",
+      "section": "Maximum payoff",
+      "description": "Dark Reign: Fantastic Four #1–5, Fantastic Four #570–588, FF #1–5 and bonus material."
+    },
+    {
+      "book": "ffom2",
+      "section": "Maximum payoff",
+      "description": "Fantastic Four #600–611, #605.1 and FF #6–23."
+    },
+    {
+      "book": "doomsday",
+      "section": "Maximum payoff",
+      "description": "Collects the Ultimate Enemy, Ultimate Mystery and Ultimate Doom miniseries."
+    },
+    {
+      "book": "ultimates",
+      "section": "Maximum payoff",
+      "description": "Hickman's Ultimate universe run; check that the editions cover issues #1–12."
+    },
+    {
+      "book": "secretWars",
+      "section": "Continuation",
+      "description": "Hickman and Esad Ribić’s nine-issue event. The Secret Wars by Jonathan Hickman Omnibus also includes Time Runs Out, so check for overlap."
+    }
+  ],
+  "preview": [
+    "origins",
+    "fractures",
+    "fantastic",
+    "ultimate",
+    "everything",
+    "infinity",
+    "perfect-world",
+    "tro1"
+  ],
+  "sources": [
+    {
+      "url": "https://prhcomics.com/book/?isbn=9781302966690",
+      "title": "Penguin Random House Comics / Marvel — official Time Runs Out collection",
+      "note": "Confirms the event’s issue range; cover credit."
+    },
+    {
+      "url": "https://www.comicbookwire.com/reading-order/marvel/event/time-runs-out/",
+      "title": "ComicBookWire — Time Runs Out",
+      "note": "Event arc, volume contents, optional tie-in placement."
+    },
+    {
+      "url": "https://www.howtolovecomics.com/2015/04/06/jonathan-hickman-avengers-reading-guide/",
+      "title": "How to Love Comics — Hickman’s Avengers",
+      "note": "Core Avengers and New Avengers integration, including Infinity."
+    },
+    {
+      "url": "https://marvelreading.com/story-arc/time-runs-out",
+      "title": "Complete Marvel Reading Order — Time Runs Out",
+      "note": "Cross-check of the final issue sequence."
+    },
+    {
+      "url": "https://crushingkrisis.com/crushing-comics-guide-collecting-marvel-comic-books/collecting-fantastic-four-comic-books-as-graphic-novels/",
+      "title": "Crushing Krisis — Fantastic Four collecting guide",
+      "note": "Hickman’s interleaved Fantastic Four and FF issues."
+    },
+    {
+      "url": "https://www.comicbookherald.com/the-complete-marvel-reading-order-guide/secret-wars-reading-order/",
+      "title": "Comic Book Herald — Secret Wars reading order",
+      "note": "Ultimate universe, Illuminati and earlier-story context."
+    },
+    {
+      "url": "https://share.marvel.com/comics/discover/2506/things-reed-richards-feels-guilty-about",
+      "title": "Marvel — Reed Richards reading list",
+      "note": "Illuminati background."
+    },
+    {
+      "url": "https://nmaahc.si.edu/explore/stories/who-black-panther",
+      "title": "Smithsonian — Who is the Black Panther?",
+      "note": "Black Panther’s original appearance and character context."
+    },
+    {
+      "url": "https://comicbook.com/marvel/news/black-panther-shuri-explained/",
+      "title": "ComicBook — Shuri’s origins",
+      "note": "Wakandan character background."
+    },
+    {
+      "url": "https://readingorders.com/reading-orders/time-runs-out",
+      "title": "Reading Orders — Time Runs Out",
+      "note": "Cross-check of the 20 core issues and cover-first presentation."
+    },
+    {
+      "url": "https://marvel.geoffrich.net/",
+      "title": "MU by Year — Marvel catalog cache",
+      "note": "Issue cover URLs, publication dates and Marvel links. Artwork is served from Marvel's image CDN; catalog covers may differ from first printings. Triumph and Torment shows the <a href=\"https://prhcomics.com/book/?isbn=75960621645100121\" target=\"_blank\" rel=\"noopener\">official 2026 reprint cover</a>."
+    },
+    {
+      "url": "https://www.goodreads.com/work/editions/42587545-avengers-volume-1-avengers-world",
+      "title": "Goodreads — Time Runs Out Vol. 1 editions",
+      "note": "English print and Kindle edition identifiers. Other edition records: <a href=\"https://books.google.com/books?id=HWAorgEACAAJ\" target=\"_blank\" rel=\"noopener\">Vol. 2 print</a>, <a href=\"https://clc.overdrive.com/media/4455449\" target=\"_blank\" rel=\"noopener\">Vol. 2 ebook</a>, <a href=\"https://www.goodreads.com/work/editions/43146302-avengers-time-runs-out-volume-3\" target=\"_blank\" rel=\"noopener\">Vol. 3</a>, <a href=\"https://www.goodreads.com/work/editions/70209353-avengers-time-runs-out-vol-4\" target=\"_blank\" rel=\"noopener\">Vol. 4</a>. Marketplace availability has not been confirmed."
+    },
+    {
+      "url": "https://www.comics.org/",
+      "title": "Grand Comics Database",
+      "note": "Bibliographic and original issue information."
+    }
+  ]
+}

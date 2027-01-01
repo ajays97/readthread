@@ -1,0 +1,39 @@
+    <section id="paths" class="section-block" aria-labelledby="paths-title">
+      <div class="section-head"><div><h2 id="paths-title">Choose your reading path</h2><p>Switch paths anytime. Your read issues stay checked.</p></div></div>
+      <div id="route-options" class="route-grid" role="group" aria-label="Reading path">
+        {% for pair in order.routes %}
+        {% assign route = pair[1] %}
+        {% assign route_count = 0 %}
+        {% for chapter in order.phases %}{% if route.levels contains chapter.level %}{% assign route_count = route_count | plus: chapter.items.size %}{% endif %}{% endfor %}
+        <button class="route-choice panel" type="button" data-route="{{ pair[0] }}" data-levels="{{ route.levels | join: ',' }}" aria-pressed="{{ forloop.first }}">
+          <span class="route-heading"><strong>{{ route.name | escape }}</strong><span class="route-dot" aria-hidden="true"></span></span>
+          <span class="route-count mono">{{ route_count }} issues</span><span class="route-description">{{ route.description | escape }}</span>
+        </button>
+        {% endfor %}
+      </div>
+      <div class="retail-settings panel"><label for="amazon-market">Amazon marketplace</label><select id="amazon-market" aria-label="Amazon marketplace">{% for store in site.data.markets %}<option value="{{ store[0] }}" data-host="{{ store[1].host }}">Amazon {{ store[1].name }}</option>{% endfor %}</select><p>Issue links search the selected store for print or Kindle editions. Availability varies.</p></div>
+    </section>
+    <div class="guide-layout" id="reading-order">
+      <aside class="guide-sidebar" aria-label="Guide navigation">
+        <div class="panel progress-panel">
+          <div class="section-head compact"><h2>Your progress</h2><span id="progress-percent" class="mono accent">0%</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Reading path progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="progress-fill"></div></div>
+          <p id="progress-label" aria-live="polite" class="muted">0 issues read</p>
+          <a id="resume" class="btn primary full" href="#reading-list">Continue reading <span aria-hidden="true">↗</span></a>
+          <button id="reset" class="quiet-btn" type="button">Reset progress</button>
+          <p class="storage-note" id="storage-note">Saved on this device.</p>
+        </div>
+        <nav class="panel contents" aria-label="Reading guide contents"><h2>In this guide</h2><div id="phase-nav"></div><div class="nav-separator"></div><a href="#characters">Character guide</a><a href="#collections">Collected editions</a><a href="#extra-reading">After {{ page.title | escape }}</a><a href="#sources">Sources & notes</a></nav>
+      </aside>
+      <div class="guide-content">
+        <section class="timeline-section" aria-labelledby="order-title">
+          <div class="section-head"><div><h2 id="order-title">Issue timeline</h2><p id="route-summary">{{ order.routes.maximum.description | escape }}</p></div><span class="mono muted" id="route-total"></span></div>
+          <div class="order-toolbar panel">
+            <label class="search-wrap"><span aria-hidden="true">⌕</span><input type="search" id="issue-search" placeholder="Find an issue or series" aria-label="Search issues"></label>
+            <label class="check-filter"><input type="checkbox" id="unread-only"> Unread only</label>
+            <div class="view-switch" role="group" aria-label="Reading order layout">
+              <button type="button" data-view="timeline" aria-pressed="true">Timeline</button><button type="button" data-view="covers" aria-pressed="false">Covers</button>
+            </div>
+            <button class="btn small" type="button" id="expand-all">Collapse all</button>
+            <select id="phase-select" class="phase-select" aria-label="Jump to a chapter"><option value="">Jump to a chapter</option></select>
+          </div>

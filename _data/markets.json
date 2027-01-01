@@ -1,0 +1,22 @@
+{
+  "in": {
+    "name": "India",
+    "host": "www.amazon.in"
+  },
+  "us": {
+    "name": "United States",
+    "host": "www.amazon.com"
+  },
+  "uk": {
+    "name": "United Kingdom",
+    "host": "www.amazon.co.uk"
+  },
+  "ca": {
+    "name": "Canada",
+    "host": "www.amazon.ca"
+  },
+  "au": {
+    "name": "Australia",
+    "host": "www.amazon.com.au"
+  }
+}

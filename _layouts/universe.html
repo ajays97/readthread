@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<main id="main" class="container catalog-page guide-page">
+  <div class="breadcrumb"><a href="{{ '/universes/' | relative_url }}">Universes</a> / {{ page.title | escape }}</div>
+  <section class="catalog-header"><h1>{{ page.title | escape }}</h1>{{ content }}</section>
+  {% assign guides = site.guides | where: "universe", page.universe_id %}
+  {% for story in guides %}{% include catalog-card.html guide=story %}{% endfor %}
+  <section class="section-block"><div class="section-head"><h2>Characters</h2></div>
+  {% assign profiles = site.characters | where: 'universe', page.universe_id %}
+  {% include people.html people=profiles %}
+  </section>
+</main>

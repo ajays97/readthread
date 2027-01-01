@@ -1,0 +1,39 @@
+{% assign guide = include.guide %}
+{% assign order = site.data.orders[guide.order_id] %}
+{% assign universe = site.universes | where: 'universe_id', guide.universe | first %}
+{% assign guide_url = guide.url | relative_url %}
+{% capture terms %}{{ guide.keywords | join: ' ' }} {{ universe.title }} {{ guide.series }} {{ guide.title }} {{ guide.worlds }} {{ guide.summary }} {% for member in order.cast %}{% assign person = site.characters | where: 'profile_id', member.profile | first %}{{ person.title }} {{ person.alias }} {% endfor %}{% endcapture %}
+<div class="catalog-entry" data-preference="{{ guide.preference | default: guide.order_id }}" data-search="{{ terms | escape }}">
+  <article class="catalog-card panel">
+    <a class="catalog-cover" href="{{ guide_url }}"><img src="{{ guide.cover | escape }}" alt="{{ guide.title | escape }} cover" width="220" height="332"></a>
+    <div class="catalog-info">
+      <div class="meta-line"><a class="badge" href="{{ universe.url | relative_url }}">{{ universe.title | escape }} · {{ guide.series | escape }}</a><span>{{ guide.years }}</span></div>
+      <h2><a href="{{ guide_url }}">{{ guide.title | escape }}</a></h2>
+      <p>{{ guide.summary | escape }}</p>
+      <div class="catalog-stats">
+        {% for pair in order.routes reversed %}
+          {% assign route = pair[1] %}
+          {% capture route_ids %}{% for chapter in order.phases %}{% if route.levels contains chapter.level %}{% for item in chapter.items %}{{ item.id }} {% endfor %}{% endif %}{% endfor %}{% endcapture %}
+          {% assign ids = route_ids | strip | split: ' ' %}
+          <div data-route="{{ pair[0] }}" data-ids="{{ ids | join: ' ' }}"><strong>{{ ids.size }}</strong><span>{{ route.name | escape }}</span></div>
+        {% endfor %}
+      </div>
+      <div class="home-progress" hidden><div class="progress-track"><div class="home-progress-fill"></div></div><span></span></div>
+      <div class="actions"><a class="btn primary open-guide" href="{{ guide_url }}#reading-order">Open reading order ↗</a><a class="btn" href="{{ guide_url }}#characters">Characters &amp; origins</a></div>
+    </div>
+  </article>
+  {% if include.preview %}
+  <section class="section-block home-chapters">
+    <div class="section-head"><div><h2>Explore {{ guide.title | escape }}</h2><p>Start anywhere along the story.</p></div><a class="text-link" href="{{ guide_url }}#reading-order">Full timeline ↗</a></div>
+    <div class="chapter-grid">
+      {% for key in order.preview %}
+        {% assign chapter = order.phases | where: 'id', key | first %}
+        <a class="chapter-card panel" href="{{ guide_url }}#phase-{{ key }}">
+          <div class="chapter-art">{% for ref in chapter.items limit:3 %}{% assign issue = site.data.comics[ref.id] %}<img src="{{ issue.cover | escape }}" alt="{{ issue.label | escape }} cover" width="108" height="162" loading="lazy">{% endfor %}</div>
+          <div class="chapter-info"><strong>{{ chapter.title | escape }}</strong><span class="mono muted">{{ chapter.items.size }} issues</span></div>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
